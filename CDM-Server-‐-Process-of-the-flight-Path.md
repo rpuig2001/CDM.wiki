@@ -127,3 +127,9 @@ With all the above we can calculate a path
 
 ## Process the ETA
 To calculate the ETA, we get the departure time and we increase the flight time to get the ETA.
+
+## Re-process
+In case, the pilot updates the flightplan with **new route**, **new depAirport** or **new arrAirport**, the processing will be re-calculated.
+
+## When?
+Automatic complete processings run every 2 minutes.
