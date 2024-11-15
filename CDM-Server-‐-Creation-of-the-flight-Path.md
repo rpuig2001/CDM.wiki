@@ -123,3 +123,6 @@ With all the above we can calculate a path
         ]
     }
 ```
+
+## Process the ETA
+To calculate the ETA, we get the departure time and we increase the flight time to get the ETA.
