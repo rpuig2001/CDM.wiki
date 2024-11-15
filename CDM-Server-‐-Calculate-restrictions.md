@@ -1,5 +1,4 @@
 # Calculate restrictions
-
 ## Airspace calculations
 First, the planes are ordered by connection time.
 
@@ -19,5 +18,13 @@ At the end, we evaluate both result:
 - If both returned a delay, the most restrictive delay is selected.
 - If only one of them returned a delay, this delay is used.
 - If none of them returns a delay, nothing happens.
+- In case of worst delay than previous calculations, worst delay will apply only if cdmSts is NOT "PRIO" or "REA". All the other cases would get a worst delay.
 
 Finally, after having a delay, we move airspace and ETA times to sync with the delay.
+
+Notes:
+- SUSP planes will NOT be taken into account to trigger a calculation and to consider them in the airspace.
+- PRIO planes will be in the top of the list to be able to get less delays and try to avoid as much as possible restrictions.
+
+## When?
+Automatic complete calculations run every 5 minutes or when triggered for an specific plane by a local ACDM.
