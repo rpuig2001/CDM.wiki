@@ -19,5 +19,8 @@ https://cdm-server-production.up.railway.app/slotService/allStatus
 ### Get planes with cdmStatus with specific status:
 https://cdm-server-production.up.railway.app/slotService/status?status=PRIO
 
+### Get dynamic CAD applied restrictions:
+https://cdm-server-production.up.railway.app/slotService/restrictions
+
 ### Get CID:
 https://cdm-server-production.up.railway.app/plane/cidCheck?callsign=CFG5ED
