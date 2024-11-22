@@ -1,5 +1,5 @@
 Welcome to the CDM wiki!
 
 
-![image](https://github.com/user-attachments/assets/ae25d257-5af2-4eec-a8af-73b2c0289fd1)
+![image](https://github.com/user-attachments/assets/d5bc5b96-5d60-4829-8da5-78196d6b83ed)
 
