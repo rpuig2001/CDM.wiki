@@ -126,7 +126,7 @@ With all the above we can calculate a path
 ```
 
 ## Process the ETA
-To calculate the ETA, we get the departure time and we increase the flight time to get the ETA.
+In case the path could not be correctly calculated for any internal issue, then the ETA will be calculated based on the departure time and we increase the flight time to get the ETA. Otherwise, if path can be generated correctly, then the calculated ETA is used.
 
 ## Re-process
 In case, the pilot updates the flightplan with **new route**, **new depAirport** or **new arrAirport**, the processing will be re-calculated.
