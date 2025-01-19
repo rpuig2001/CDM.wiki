@@ -23,7 +23,7 @@ At the end, we evaluate both result:
 Finally, after having a delay, we move airspace and ETA times to sync with the delay.
 
 Notes:
-- SUSP planes will NOT be taken into account to trigger a calculation and to consider them in the airspace.
+- SUSP planes and planes with ATOT will NOT be taken into account to trigger a calculation but will be considered in the airspace.
 - PRIO planes will be in the top of the list (To only compare with PRIO and REA planes) to be able to get less delays and try to avoid as much as possible restrictions.
 
 ## When?
