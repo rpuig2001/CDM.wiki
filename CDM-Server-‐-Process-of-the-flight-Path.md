@@ -36,8 +36,9 @@ ITEM15 is processed
 1. Fetch the route based on waypoints and airways. Keeping speed and level changes.
 2. Create a point every minute. Starting at the constant Speed and level (`cruise_tas`, `altitude`). In case of a level/speed change the speed/level is changed accordinlgy to continue the creation of the following points.
 3. Create a climb and descent path based on the first 20 minutes of flight (If flight is less than 20 min, the 15 is used, otherwise 10, and last 5).
-4. Use 300kts from the depAirport until the first waypoint (direct path) and 270kts from last waypoint until the airport (direct path).
+4. Use 30% speed reduction from the depAirport until the first waypoint (direct path) adding extra 15nm, then 30% speed reduction from last waypoint until the airport (direct path) adding extra 15nm.
 5. With this information, we then get all the airspaces data (https://raw.githubusercontent.com/rpuig2001/Capacity-Availability-Document-CDM/main/airspaces.geojson) and we can see at which point we enter and exit each airspace.
+6. As the values are with the given TAS, we will use the difference between provided `enroute_time` and the `calulated_enroute_time` and we will trigger again the re-calculation using GS instead of TAS.
 
 With all the above we can calculate a path
 
@@ -45,80 +46,151 @@ With all the above we can calculate a path
 {
         "airspaces": [
             {
-                "airspace": "EDGG-RUD",
-                "capacity": 10,
-                "entryTime": "1021",
-                "exitTime": "1028",
+                "airspace": "LECB-CCU1",
+                "capacity": [
+                    [
+                        "LE-CCC",
+                        14
+                    ],
+                    [
+                        "LE-RE",
+                        999
+                    ],
+                    [
+                        "LE-RN",
+                        999
+                    ]
+                ],
+                "entryTime": "1515",
+                "exitTime": "1519",
                 "reason": ""
             },
             {
-                "airspace": "EDUU-NTM",
-                "capacity": 10,
-                "entryTime": "1028",
-                "exitTime": "1029",
+                "airspace": "LECB-VNI1",
+                "capacity": [
+                    [
+                        "LE-VNI",
+                        14
+                    ],
+                    [
+                        "LE-RE",
+                        999
+                    ],
+                    [
+                        "LE-RN",
+                        999
+                    ]
+                ],
+                "entryTime": "1519",
+                "exitTime": "1523",
                 "reason": ""
             },
             {
-                "airspace": "EBBU-H",
-                "capacity": 50,
-                "entryTime": "1030",
-                "exitTime": "1037",
+                "airspace": "UIR_RAW",
+                "capacity": [
+                    [
+                        "LF-RAW",
+                        22
+                    ]
+                ],
+                "entryTime": "1523",
+                "exitTime": "1539",
                 "reason": ""
             },
             {
-                "airspace": "LFEE-NH",
-                "capacity": 30,
-                "entryTime": "1037",
-                "exitTime": "1055",
+                "airspace": "UIR_RAE",
+                "capacity": [
+                    [
+                        "LF-RAE",
+                        20
+                    ]
+                ],
+                "entryTime": "1539",
+                "exitTime": "1553",
                 "reason": ""
             },
             {
-                "airspace": "LFRR-EH",
-                "capacity": 20,
-                "entryTime": "1055",
-                "exitTime": "1112",
+                "airspace": "LSAG",
+                "capacity": [
+                    [
+                        "LS-AG",
+                        20
+                    ]
+                ],
+                "entryTime": "1553",
+                "exitTime": "1612",
                 "reason": ""
             },
             {
-                "airspace": "LFRR-NH",
-                "capacity": 20,
-                "entryTime": "1112",
-                "exitTime": "1154",
+                "airspace": "LSAZ",
+                "capacity": [
+                    [
+                        "LS-AZ",
+                        20
+                    ]
+                ],
+                "entryTime": "1612",
+                "exitTime": "1628",
                 "reason": ""
             },
             {
-                "airspace": "LECM-R1",
-                "capacity": 999,
-                "entryTime": "1154",
-                "exitTime": "1223",
+                "airspace": "EDUU-TGO",
+                "capacity": [
+                    [
+                        "ED-TGO",
+                        14
+                    ]
+                ],
+                "entryTime": "1625",
+                "exitTime": "1638",
                 "reason": ""
             },
             {
-                "airspace": "LECM-SAI",
-                "capacity": 15,
-                "entryTime": "1154",
-                "exitTime": "1223",
+                "airspace": "EDUU-WUR",
+                "capacity": [
+                    [
+                        "ED-WUR",
+                        12
+                    ]
+                ],
+                "entryTime": "1638",
+                "exitTime": "1647",
                 "reason": ""
             },
             {
-                "airspace": "LPPC-D",
-                "capacity": 10,
-                "entryTime": "1223",
-                "exitTime": "1249",
+                "airspace": "EDUU-FUL",
+                "capacity": [
+                    [
+                        "ED-FUL",
+                        12
+                    ]
+                ],
+                "entryTime": "1647",
+                "exitTime": "1654",
                 "reason": ""
             },
             {
-                "airspace": "LPPC-V",
-                "capacity": 10,
-                "entryTime": "1249",
-                "exitTime": "1314",
+                "airspace": "EDUU-SAL",
+                "capacity": [
+                    [
+                        "ED-SAL",
+                        15
+                    ]
+                ],
+                "entryTime": "1654",
+                "exitTime": "1700",
                 "reason": ""
             },
             {
-                "airspace": "LPPC-I",
-                "capacity": 15,
-                "entryTime": "1314",
-                "exitTime": "1348",
+                "airspace": "EDMM-HOF",
+                "capacity": [
+                    [
+                        "ED-HOF",
+                        10
+                    ]
+                ],
+                "entryTime": "1700",
+                "exitTime": "1705",
                 "reason": ""
             }
         ]
