@@ -1,14 +1,20 @@
 # Local CDM - CDMServer Sync
 
-## TSAT
-Every time we update the TSAT:
-1. A request will be sent: `?callsign=EFW4YR&taxi=10&tsat=1901&cdmSts=''`.
-2. A recalculation in the server will be triggered with a new TTOT (tsat+taxi).
+## TOBT
+Every time we update the TSAT or TOBT:
+1. A request will be sent: `?callsign=EFW4YR&taxi=10&tobt=1901&cdmSts=''`.
+2. A recalculation in the server will be triggered with a new TTOT (tobt+taxi).
 3. Recalculation might take some time (more than 5 seconds, it would be considered too slow) that's why we see `....` after the 1st action.
 4. The recalculation will do:
 - Airspaces and Destination airport calculation.
 - Move airspace data starting at the given TSAT+TAXI.
 - Set cdmSts to '' if flight was 'SUSPENDED'.
+
+## EOBT
+Modifying the EOBT will modify the EOBT of the cdm Server (using the cdmSts ex. EOBT/1345).
+
+## AOBT
+Together with ASAT, when ASAT is set, AOBT is sent to the server (using the cdmSts ex. AOBT/1345).
 
 ## Local CDM Status
 When the flight is Suspended due to missing TSAT, TOBT, etc. Then:
