@@ -11,7 +11,7 @@ Every time we update the TSAT or TOBT:
 - Set cdmSts to '' if flight was 'SUSPENDED'.
 
 ## EOBT
-Modifying the EOBT will modify the EOBT of the cdm Server (using the cdmSts ex. EOBT/1345).
+Modifying the EOBT will modify the EOBT of the cdm Server (using the cdmSts ex. EOBT/1345) and will trigger a ctot re-calculation.
 
 ## AOBT
 Together with ASAT, when ASAT is set, AOBT is sent to the server (using the cdmSts ex. AOBT/1345).
@@ -29,3 +29,6 @@ Request will be sent: `?callsign=VLG49CR&cdmSts=PRIO
 ### REA
 In case of a flight with a CTOT, to avoid the CTOT to increase and look the earlier possible gap. Ready (REA) status can be sent.
 Request will be sent: `?callsign=VLG49CR&cdmSts=REA
+
+##Pilot TOBT update
+In case a pilot updates their TOBT in: https://vats.im/vdgs, then the TOBT will be automatically updated in the Local CDM.
