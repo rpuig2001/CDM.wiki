@@ -35,8 +35,7 @@ ITEM15 is processed
 0. We calculate based on the time EOBT + Taxi time or if existing TOBT, TOBT + Taxi time (Taxi time is 15 if not sent by the CDM - During later calculations it will be updated).
 1. Fetch the route based on waypoints and airways. Keeping speed and level changes.
 2. Create a point every minute. Starting at the constant Speed and level (`cruise_tas`, `altitude`). In case of a level/speed change the speed/level is changed accordinlgy to continue the creation of the following points.
-3. Create a climb and descent path based on the first 20 minutes of flight (If flight is less than 20 min, the 15 is used, otherwise 10, and last 5).
-4. Use 30% speed reduction from the depAirport until the first waypoint (direct path) adding extra 15nm, then 30% speed reduction from last waypoint until the airport (direct path) adding extra 15nm.
+4. Use 20% speed reduction from the depAirport until the first waypoint (direct path) adding extra miles based on the configured [sidStarDistances.txt](https://github.com/rpuig2001/Capacity-Availability-Document-CDM/blob/main/sidStarDistances.txt), then 20% speed reduction from last waypoint until the airport (direct path) adding extra miles based on the configured [sidStarDistances.txt](https://github.com/rpuig2001/Capacity-Availability-Document-CDM/blob/main/sidStarDistances.txt)
 5. With this information, we then get all the airspaces data (https://raw.githubusercontent.com/rpuig2001/Capacity-Availability-Document-CDM/main/airspaces.geojson) and we can see at which point we enter and exit each airspace.
 6. As the values are with the given TAS, we will use the difference between provided `enroute_time` and the `calulated_enroute_time` and we will trigger again the re-calculation using GS instead of TAS.
 
