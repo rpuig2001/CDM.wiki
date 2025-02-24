@@ -1,5 +1,6 @@
 Welcome to the CDM wiki!
 
+![image](https://github.com/user-attachments/assets/859f9b4c-fc68-48e6-b530-e5364c247504)
+Screenshot: https://vats.im/atm-dashboard
 
-![image](https://github.com/user-attachments/assets/d5bc5b96-5d60-4829-8da5-78196d6b83ed)
 
