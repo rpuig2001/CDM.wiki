@@ -7,10 +7,9 @@ For each aircraft that we have in the DB, we check each airspace checking entry/
 In case the calculating plane goes over the capacity over an specific sector, then the plane will start to get delayed by 5 minutes to 5 minutes until a gap is found where the capacity is below the maximum.
 
 ## Destination calculations
-Without considering the modifications done for the airspace calculations we calculate again. For each airspace we make sure that the arrival time is not less than +/- arrival capacity defined for the arrival airport.
+Without considering the modifications done for the airspace calculations we calculate again. For each airspace we make sure that between 1h before and 1h after the arrival time there are less planes than the defined arrival capacity for the arrival airport.
 
-In case of being less, then we increase 1 minute by 1 minute the ETA until we find a gap.
-Note: If the delay is less than 5 minutes, a CTOT will not be considered.
+In case of being more, then we increase by 5 minutes the ETA until we find a gap.
 
 ## Final calculation
 At the end, we evaluate both result:
