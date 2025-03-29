@@ -16,6 +16,9 @@ At the end, we evaluate both result:
 
 - If both returned a delay, the most restrictive delay is selected.
 - If only one of them returned a delay, this delay is used.
+- If none of them returns a delay and there was a previous CTOT:
+  - If actual EOBT/TSAT + EXOT + 5 is already in the past, then a CTOT is created at NOW + EXOT + 5.
+  - If actual EOBT/TSAT + EXOT + 5 is still in the future, then flight would not be regulated anymore (CTOT removed).
 - If none of them returns a delay, nothing happens.
 - In case of worst delay than previous calculations, worst delay will apply only if cdmSts is NOT "PRIO" or "REA". All the other cases would get a worst delay.
 
