@@ -20,13 +20,13 @@ At the end, we evaluate both result:
   - If actual EOBT/TSAT + EXOT + 5 is already in the past, then a CTOT is created at NOW + EXOT + 5.
   - If actual EOBT/TSAT + EXOT + 5 is still in the future, then flight would not be regulated anymore (CTOT removed).
 - If none of them returns a delay, nothing happens.
-- In case of worst delay than previous calculations, worst delay will apply only if cdmSts is NOT "PRIO" or "REA". All the other cases would get a worst delay.
+- Worst delay than previous calculations can occur in all the cases, except when "REA" is set.
 
 Finally, after having a delay, we move airspace and ETA times to sync with the delay.
 
 Notes:
 - SUSP planes and planes with ATOT will NOT be taken into account to trigger a calculation but will be considered in the airspace.
-- PRIO planes will be in the top of the list (To only compare with PRIO and REA planes) to be able to get less delays and try to avoid as much as possible restrictions.
+- "PRIO" planes will be in the top of the list followed by "EVENT" (Configured by citypair in the CDM-ATM dashboard) to be able to get less delays and try to avoid as much as possible restrictions.
 
 ## When?
 Automatic complete calculations run every 5 minutes or when triggered for an specific plane by a local ACDM.
