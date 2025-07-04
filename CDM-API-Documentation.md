@@ -12,7 +12,7 @@ Inspired by Swagger/OpenAPI formatting for clarity.
 ## Table of Contents
 
 - [Airport Endpoints](#airport-endpoints)
-- [Slot Service Endpoints](#slot-service-endpoints)
+- [IFPS Endpoints](#ifps-endpoints)
 - [ETFMS Endpoints](#etfms-endpoints)
 - [Plane Endpoints](#plane-endpoints)
 
@@ -24,11 +24,11 @@ Inspired by Swagger/OpenAPI formatting for clarity.
 
 Set a master for a specific airport/position.
 
-| Parameter | In     | Type   | Required | Example    | Description |
-|-----------|--------|--------|----------|------------|-------------|
-| airport   | query  | string | No       | LEBL       | ICAO airport code |
-| position  | query  | string | No       | LECB_RW_CTR| Position identifier |
-| callsign  | header | string | No       | EXS22P     | User callsign |
+| Parameter | In     | Type   | Required | Example      | Description           |
+|-----------|--------|--------|----------|--------------|-----------------------|
+| airport   | query  | string | No       | LEBL         | ICAO airport code     |
+| position  | query  | string | No       | LECB_RW_CTR  | Position identifier   |
+| callsign  | header | string | No       | EXS22P       | User callsign         |
 
 ---
 
@@ -36,10 +36,10 @@ Set a master for a specific airport/position.
 
 Remove a master from a specific airport/position.
 
-| Parameter | In     | Type   | Required | Example    |
-|-----------|--------|--------|----------|------------|
-| airport   | query  | string | No       | LEBL       |
-| position  | query  | string | No       | LEBL_TWR   |
+| Parameter | In     | Type   | Required | Example    | Description   |
+|-----------|--------|--------|----------|------------|---------------|
+| airport   | query  | string | No       | LEBL       | ICAO code     |
+| position  | query  | string | No       | LEBL_TWR   | Position      |
 
 ---
 
@@ -47,9 +47,9 @@ Remove a master from a specific airport/position.
 
 Remove all masters by position.
 
-| Parameter | In     | Type   | Required | Example    |
-|-----------|--------|--------|----------|------------|
-| position  | query  | string | No       | LEBL_DEL   |
+| Parameter | In     | Type   | Required | Example    | Description   |
+|-----------|--------|--------|----------|------------|---------------|
+| position  | query  | string | No       | LEBL_DEL   | Position      |
 
 ---
 
@@ -57,17 +57,17 @@ Remove all masters by position.
 
 Remove all masters by airport.
 
-| Parameter | In     | Type   | Required | Example    |
-|-----------|--------|--------|----------|------------|
-| airport   | query  | string | No       | LEBL       |
+| Parameter | In     | Type   | Required | Example    | Description   |
+|-----------|--------|--------|----------|------------|---------------|
+| airport   | query  | string | No       | LEBL       | ICAO code     |
 
 ---
 
-## Slot Service Endpoints
+## IFPS Endpoints
 
-### `POST /slotService/process`
+### `POST /ifps/process`
 
-Trigger slot process.
+Trigger IFPS process.
 
 | Parameter | In     | Type   | Required | Example |
 |-----------|--------|--------|----------|---------|
@@ -75,26 +75,16 @@ Trigger slot process.
 
 ---
 
-### `POST /slotService/calculate`
+### `POST /ifps/checkDisconnect`
 
-Calculate slot information.
-
-| Parameter | In     | Type   | Required | Example |
-|-----------|--------|--------|----------|---------|
-| x-api-key | header | string | No       | key     |
-
----
-
-### `POST /slotService/checkDisconnect`
-
-Check for slot service disconnect.  
+Check IFPS disconnect.  
 _No parameters._
 
 ---
 
-### `POST /slotService/cdm`
+### `POST /ifps/cdm`
 
-Submit CDM (Collaborative Decision Making) data.
+Submit CDM data to IFPS.
 
 | Parameter | In     | Type    | Required | Example   |
 |-----------|--------|---------|----------|-----------|
@@ -106,9 +96,21 @@ Submit CDM (Collaborative Decision Making) data.
 
 ---
 
-### `POST /slotService/setCdmData`
+### `POST /ifps/setCdmStatus`
 
-Set CDM data for a flight.
+Set CDM status in IFPS.
+
+| Parameter | In     | Type   | Required | Example |
+|-----------|--------|--------|----------|---------|
+| callsign  | query  | string | No       | CSTVJ   |
+| cdmSts    | query  | string | No       | PRIO    |
+| x-api-key | header | string | No       | key     |
+
+---
+
+### `POST /slotService/ifps`
+
+Set CDM data for IFPS slot service.
 
 | Parameter | In     | Type    | Required | Example    |
 |-----------|--------|---------|----------|------------|
@@ -122,50 +124,9 @@ Set CDM data for a flight.
 
 ---
 
-### `POST /slotService/setCdmStatus`
+### `GET /ifps/callsign`
 
-Set CDM status for a flight.
-
-| Parameter | In     | Type   | Required | Example |
-|-----------|--------|--------|----------|---------|
-| callsign  | query  | string | No       | CSTVJ   |
-| cdmSts    | query  | string | No       | PRIO    |
-| x-api-key | header | string | No       | key     |
-
----
-
-### `POST /slotService/addRestriction`
-
-Add a restriction to an airspace.
-
-| Parameter | In     | Type    | Required | Example |
-|-----------|--------|---------|----------|---------|
-| airspace  | query  | string  | No       | LPFR    |
-| capacity  | query  | integer | No       | 1       |
-| reason    | query  | string  | No       | TFC     |
-
----
-
-### `POST /slotService/removeRestriction`
-
-Remove a restriction from an airspace.
-
-| Parameter | In     | Type   | Required | Example |
-|-----------|--------|--------|----------|---------|
-| airspace  | query  | string | No       | LFBB    |
-
----
-
-### `GET /slotService/airspaces`
-
-Get all slot service airspaces.  
-_No parameters._
-
----
-
-### `GET /slotService/callsign`
-
-Get slot information by callsign.
+Get IFPS info by callsign.
 
 | Parameter | In     | Type   | Required | Example |
 |-----------|--------|--------|----------|---------|
@@ -173,19 +134,9 @@ Get slot information by callsign.
 
 ---
 
-### `GET /slotService/depAirport`
+### `GET /ifps/arrAirport`
 
-Get slot information by departure airport.
-
-| Parameter | In     | Type   | Required | Example |
-|-----------|--------|--------|----------|---------|
-| airport   | query  | string | No       | LEBL    |
-
----
-
-### `GET /slotService/arrAirport`
-
-Get slot information by arrival airport.
+Get IFPS info by arrival airport.
 
 | Parameter | In     | Type   | Required | Example |
 |-----------|--------|--------|----------|---------|
@@ -193,30 +144,26 @@ Get slot information by arrival airport.
 
 ---
 
-### `GET /slotService/restricted`
+### `GET /ifps/depAirport`
 
-Get all restricted airspaces.  
+Get IFPS info by departure airport.
+
+| Parameter | In     | Type   | Required | Example |
+|-----------|--------|--------|----------|---------|
+| airport   | query  | string | No       | LEBL    |
+
+---
+
+### `GET /ifps/events`
+
+Get IFPS events.  
 _No parameters._
 
 ---
 
-### `GET /slotService/restrictions`
+### `GET /ifps/status`
 
-Get all restrictions.  
-_No parameters._
-
----
-
-### `GET /slotService/events`
-
-Get all slot service events.  
-_No parameters._
-
----
-
-### `GET /slotService/status`
-
-Get slot service status by status.
+Get IFPS status by status.
 
 | Parameter | In     | Type   | Required | Example |
 |-----------|--------|--------|----------|---------|
@@ -224,18 +171,28 @@ Get slot service status by status.
 
 ---
 
-### `GET /slotService/allStatus`
+### `GET /ifps/allStatus`
 
-Get all slot service statuses.  
+Get all IFPS statuses.  
 _No parameters._
 
 ---
 
 ## ETFMS Endpoints
 
+### `POST /etfms/calculate`
+
+Trigger ETFMS calculation.
+
+| Parameter | In     | Type   | Required | Example |
+|-----------|--------|--------|----------|---------|
+| x-api-key | header | string | No       | key     |
+
+---
+
 ### `POST /etfms/pullAirspacesOccupancy`
 
-Pull ETFMS airspaces occupancy information.
+Pull ETFMS airspace occupancy.
 
 | Parameter | In     | Type   | Required | Example |
 |-----------|--------|--------|----------|---------|
@@ -245,11 +202,33 @@ Pull ETFMS airspaces occupancy information.
 
 ### `POST /etfms/pullAirportsOccupancy`
 
-Pull ETFMS airports occupancy information.
+Pull ETFMS airport occupancy.
 
 | Parameter | In     | Type   | Required | Example |
 |-----------|--------|--------|----------|---------|
 | x-api-key | header | string | No       | key     |
+
+---
+
+### `POST /etfms/addRestriction`
+
+Add a restriction to ETFMS airspace.
+
+| Parameter | In     | Type    | Required | Example |
+|-----------|--------|---------|----------|---------|
+| airspace  | query  | string  | No       | LPFR    |
+| capacity  | query  | integer | No       | 1       |
+| reason    | query  | string  | No       | TFC     |
+
+---
+
+### `POST /etfms/removeRestriction`
+
+Remove a restriction from ETFMS airspace.
+
+| Parameter | In     | Type   | Required | Example |
+|-----------|--------|--------|----------|---------|
+| airspace  | query  | string | No       | LFBB    |
 
 ---
 
@@ -262,7 +241,7 @@ _No parameters._
 
 ### `GET /etfms/airspaceOccupancy`
 
-Get occupancy for a specific airspace.
+Get ETFMS airspace occupancy by airspace.
 
 | Parameter | In     | Type   | Required | Example |
 |-----------|--------|--------|----------|---------|
@@ -279,11 +258,25 @@ _No parameters._
 
 ### `GET /etfms/airportOccupancy`
 
-Get occupancy for a specific airport.
+Get ETFMS airport occupancy by airport.
 
 | Parameter | In     | Type   | Required | Example |
 |-----------|--------|--------|----------|---------|
 | airport   | query  | string | No       | LEPA    |
+
+---
+
+### `GET /etfms/restricted`
+
+Get all ETFMS restricted airspaces.  
+_No parameters._
+
+---
+
+### `GET /etfms/restrictions`
+
+Get all ETFMS restrictions.  
+_No parameters._
 
 ---
 
