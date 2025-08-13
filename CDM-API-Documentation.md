@@ -107,7 +107,7 @@ Set CDM status in IFPS.
 | x-api-key | header | string | No       | key     |
 
 REQTOBT and AOBT are set using this endpoint:
-* REQTOBT/1533 - REQTOBT/NULL (to empty)
+* REQTOBT/1533/PILOT - REQTOBT/NULL/NULL (to empty)
 * AOBT/1642 - AOBT/NULL (to empty)
 ---
 
