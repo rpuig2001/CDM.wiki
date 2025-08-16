@@ -1,15 +1,28 @@
 # Calculate restrictions
-## Airspace calculations
+## Initial preperation
 First, the planes are ordered by connection time.
+For each plane the provided TOBT or EOBT (If TOBT not existing) will be used as starting TTOT (TOBT/EOBT + EXOT).
+In case of existing REA and with CTOT from the previous calculation, "time now" will be used as TOBT (TTOT = time now + EXOT).
 
-For each aircraft that we have in the DB, we check each airspace checking entry/exit time to make sure the capacity os not over the max defined for each airspace.
+## Airspace calculations
+### Max Occurrence
+In that case we will count the amount of acfts that are in the corresponding airspace for each minute of the flight.
+In case the resulting count is more than defined, the plane will be delayed 5 minutes and the previous counter check will be triggered again.
 
-In case the calculating plane goes over the capacity over an specific sector, then the plane will start to get delayed by 5 minutes to 5 minutes until a gap is found where the capacity is below the maximum.
+### Hourly Capacity
+In that case we will count the amount of acfts that are in the corresponding airspace in a time period of 20 min (00-20 / 20-40 / 40-60).
+In case the resulting count is more than defined, the plane will be delayed 5 minutes and the previous counter check will be triggered again.
+The above checks will be repeated until the counters are at or below the defined values.
 
 ## Destination calculations
-Without considering the modifications done for the airspace calculations we calculate again. For each airspace we make sure that between 1h before and 1h after the arrival time there are less planes than the defined arrival capacity for the arrival airport.
+For each airspace we make sure that between 1h before and 1h after the arrival time there are less planes than the defined arrival capacity for the arrival airport.
+In case of being more, then we will be increasing the ETA until we find a gap.
+If this had to be delayed. We will keep the CTOT and re-run the calculations again from the start with the new CTOT to make sure the new CTOT is validated for Airspace and Destination.
 
-In case of being more, then we increase by 5 minutes the ETA until we find a gap.
+## ECFMP calculations
+For each airspace we make sure that given MDI seperated the planes departing from the same airport seperated by the minutes specified in the MDI.
+In case of not complying, then we will be increasing the TTOT until we find a gap.
+If this had to be delayed. We will keep the CTOT and re-run the calculations again from the start with the new CTOT to make sure the new CTOT is validated for Airspace, Destination and ECFMP.
 
 ## Final calculation
 At the end, we evaluate both result:
@@ -21,8 +34,6 @@ At the end, we evaluate both result:
   - If actual EOBT/TSAT + EXOT + 5 is still in the future, then flight would not be regulated anymore (CTOT removed).
 - If none of them returns a delay, nothing happens.
 - Worst delay than previous calculations can occur in all the cases, except when "REA" is set.
-
-Finally, after having a delay, we move airspace and ETA times to sync with the delay.
 
 Notes:
 - SUSP planes and planes with ATOT will NOT be taken into account to trigger a calculation but will be considered in the airspace.
