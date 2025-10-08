@@ -38,6 +38,7 @@ At the end, we evaluate both result:
 Notes:
 - SUSP planes and planes with ATOT will NOT be taken into account to trigger a calculation but will be considered in the airspace.
 - "PRIO" planes will be in the top of the list followed by "EVENT" (Configured by citypair in the CDM-ATM dashboard) to be able to get less delays and try to avoid as much as possible restrictions.
+- excluded planes are not entering ETFMS calculations. Meaning that they will never be affected by any regulation.
 
 ## When?
 Automatic complete calculations run every 5 minutes or when triggered for an specific plane by a local ACDM.
