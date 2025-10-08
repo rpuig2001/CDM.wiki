@@ -106,9 +106,10 @@ Set CDM status in IFPS.
 | cdmSts    | query  | string | No       | PRIO    |
 | x-api-key | header | string | No       | key     |
 
-REQTOBT and AOBT are set using this endpoint:
-* REQTOBT/1533/PILOT - REQTOBT/NULL/NULL (to empty)
-* AOBT/1642 - AOBT/NULL (to empty)
+REQTOBT, EXCLUDED and AOBT are set using this endpoint:
+* REQTOBT/1533/PILOT - REQTOBT/NULL/NULL (to clear)
+* EXCLUDED/1 - EXCLUDED/0
+* AOBT/1642 - AOBT/NULL (to clear)
 ---
 
 ### `POST /slotService/ifps`
