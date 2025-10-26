@@ -22,13 +22,10 @@ When the flight is Suspended due to missing TSAT, TOBT, etc. Then:
 2. Flight will keep Suspended, and this aircraft will not be triggered anymore for new re-calculations until the status "SUSP" disappears.
 
 ## Network CDM Status
-### PRIO
-We can give TOP priority to a flight in order to avoid possible restrictions as much as possible by setting PRIO.
-Request will be sent: `?callsign=VLG49CR&cdmSts=PRIO
-
 ### REA
 In case of a flight with a CTOT, to avoid the CTOT to increase and look the earlier possible gap. Ready (REA) status can be sent.
 Request will be sent: `?callsign=VLG49CR&cdmSts=REA
+(Pilot can send automatically a REA message from the VDGS Panel, when a CTOT applies for the given flight).
 
 ##Pilot TOBT update
 In case a pilot updates their TOBT in: https://vats.im/vdgs, then the TOBT will be automatically updated in the Local CDM.
