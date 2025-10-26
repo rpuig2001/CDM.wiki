@@ -7,8 +7,8 @@ Every time we update the TSAT or TOBT:
 3. Recalculation might take some time (more than 5 seconds, it would be considered too slow) that's why we see `....` after the 1st action.
 4. The recalculation will do:
 - Airspaces and Destination airport calculation.
-- Move airspace data starting at the given TSAT+TAXI.
-- Set cdmSts to '' if flight was 'SUSPENDED'.
+- Move airspace data starting at the given TOBT+TAXI.
+- If the flight was Suspended (FLS), the cdmSts will be set to '' and ATFCM Status to 'DES' (De-Suspended).
 
 ## EOBT
 Modifying the EOBT will modify the EOBT of the cdm Server (using the cdmSts ex. EOBT/1345) and will trigger a ctot re-calculation.
