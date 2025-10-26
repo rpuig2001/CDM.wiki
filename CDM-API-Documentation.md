@@ -103,7 +103,7 @@ Set CDM status in IFPS.
 | Parameter | In     | Type   | Required | Example |
 |-----------|--------|--------|----------|---------|
 | callsign  | query  | string | No       | CSTVJ   |
-| cdmSts    | query  | string | No       | PRIO    |
+| cdmSts    | query  | string | No       | REA     |
 | x-api-key | header | string | No       | key     |
 
 REQTOBT, EXCLUDED and AOBT are set using this endpoint:
