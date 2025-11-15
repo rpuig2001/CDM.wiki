@@ -280,7 +280,10 @@ _No parameters._
 ### `GET /etfms/restrictions`
 
 Get all ETFMS restrictions.  
-_No parameters._
+(optional)
+| Parameter | In     | Type   | Required | Example |
+|-----------|--------|--------|----------|---------|
+|   type    | query  | string | No       |   ARR   |
 
 ---
 
