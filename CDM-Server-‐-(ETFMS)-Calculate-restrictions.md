@@ -2,27 +2,41 @@
 ## Initial preperation
 First, the planes are ordered by connection time.
 For each plane the provided TOBT or EOBT (If TOBT not existing) will be used as starting TTOT (TOBT/EOBT + EXOT).
-In case of existing REA and with CTOT from the previous calculation, "time now" will be used as TOBT (TTOT = time now + EXOT).
+
+All calculations (Airspace Occupancy, Airspace Entries, Arrival airport and ECFMP) are triggered for each calculation. All calculations must be passed and aligned with the assigned a CTOT.
 
 ## Airspace calculations
-### Max Occurrence
+### Occupancy
 In that case we will count the amount of acfts that are in the corresponding airspace for each minute of the flight.
 In case the resulting count is more than defined, the plane will be delayed 5 minutes and the previous counter check will be triggered again.
 
-### Hourly Capacity
+If this is the last applicable regulation and no ID is available for the applicable airspace, the 
+ “mostPenalisingRegulation” will be displayed with “-O” at the end indicating the reason of Occupancy.
+
+The CTOT will be Max 3h after the initial TTOT.
+
+### Entries
 In that case we will count the amount of acfts that are in the corresponding airspace in a time period of 20 min (00-20 / 20-40 / 40-60).
 In case the resulting count is more than defined, the plane will be delayed 5 minutes and the previous counter check will be triggered again.
 The above checks will be repeated until the counters are at or below the defined values.
 
+If this is the last applicable regulation and no ID is available for the applicable airspace, the 
+ “mostPenalisingRegulation” will be displayed with “-H” at the end indicating the reason of Hourly Entries.
+
+The CTOT will be Max 3h after the initial TTOT.
+
 ## Destination calculations
 For each airspace we make sure that between 1h before and 1h after the arrival time there are less planes than the defined arrival capacity for the arrival airport.
 In case of being more, then we will be increasing the ETA until we find a gap.
-If this had to be delayed. We will keep the CTOT and re-run the calculations again from the start with the new CTOT to make sure the new CTOT is validated for Airspace and Destination.
+
+The CTOT will be Max 3h after the initial TTOT.
 
 ## ECFMP calculations
 For each airspace we make sure that given MDI seperated the planes departing from the same airport seperated by the minutes specified in the MDI.
 In case of not complying, then we will be increasing the TTOT until we find a gap.
 If this had to be delayed. We will keep the CTOT and re-run the calculations again from the start with the new CTOT to make sure the new CTOT is validated for Airspace, Destination and ECFMP.
+
+The CTOT will be Max 3h after the initial TTOT.
 
 ## Final calculation
 At the end, we evaluate both result:
@@ -41,4 +55,4 @@ Notes:
 - Excluded planes are not entering ETFMS calculations. Meaning that they will never be affected by any regulation.
 
 ## When?
-Automatic complete calculations run every 5 minutes or when triggered for an specific plane by a local ACDM.
+Automatic complete calculations run every minute or when triggered for an specific plane by a local ACDM.
