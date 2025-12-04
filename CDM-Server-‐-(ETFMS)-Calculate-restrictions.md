@@ -32,7 +32,8 @@ In case of being more, then we will be increasing the ETA until we find a gap.
 The CTOT will be Max 3h after the initial TTOT.
 
 ## ECFMP calculations
-For each airspace we make sure that given MDI seperated the planes departing from the same airport seperated by the minutes specified in the MDI.
+The ECFMP uses "per_hour", "minimum_departure_interval" and "average_departure_interval" measures.
+For all the cases a value in minimutes is created, being the seperation in minutes between flights with the applicable restriction.
 In case of not complying, then we will be increasing the TTOT until we find a gap.
 If this had to be delayed. We will keep the CTOT and re-run the calculations again from the start with the new CTOT to make sure the new CTOT is validated for Airspace, Destination and ECFMP.
 
