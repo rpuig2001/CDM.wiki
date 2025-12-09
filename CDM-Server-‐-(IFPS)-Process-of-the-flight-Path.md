@@ -217,7 +217,7 @@ If an event with a VATCAN code is created in ECFMP, it will be checked which fli
 Event flights:
 - Can NOT be affected by "Ground Stop" regulation.
 - Are subject to other restrictions (due to ETFMS or ECFMP calculations).
-- Have "priority" over non-event traffic when it comes to calculations.
+- Have "priority" over non-event traffic when it comes to calculations (EVENT priority - Check ETFMS wiki for more info).
 
 ## When?
 Automatic complete processings run every 2 minutes.
