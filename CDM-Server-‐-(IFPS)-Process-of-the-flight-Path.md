@@ -202,7 +202,14 @@ In case the path could not be correctly calculated for any internal issue, then 
 ## Re-process
 In case, the pilot updates the flightplan with **new route**, **new depAirport** or **new arrAirport**, the processing will be re-calculated.
 
-## IFPS and ECFMP restrictions
+## ECFMP Event flights:
+If an event with a VATCAN code is created in ECFMP, it will be checked which flights are applicable in the provided list (for the VATCAN code).
+Event flights:
+- Can NOT be affected by "Ground Stop" regulation.
+- Are subject to other restrictions (due to ETFMS or ECFMP calculations).
+- Have "priority" over non-event traffic when it comes to calculations (EVENT priority - Check ETFMS wiki for more info).
+
+## ECFMP restrictions
 The IFPS processes "Gound Stop" and "Mandatory Routes".
 * Ground Stop:
 If the departure airport of the flight is affected by a Ground Stop measure, the flight will automatically be suspended "FLS" and a CTOT at timeNow + 3h will be created.
@@ -211,13 +218,6 @@ isInvalid flag will be set to true.
 * Mandatory Routes:
 If a Mandatory route ECFMP restriction applies to the flight. The flight must have a compilant route. If it does not, the flight will automatically be suspended "FLS" and a CTOT at timeNow + 3h will be created.
 isInvalid flag will be set to true.
-
-* ECFMP Event traffic:
-If an event with a VATCAN code is created in ECFMP, it will be checked which flights are applicable in the provided list (for the VATCAN code).
-Event flights:
-- Can NOT be affected by "Ground Stop" regulation.
-- Are subject to other restrictions (due to ETFMS or ECFMP calculations).
-- Have "priority" over non-event traffic when it comes to calculations (EVENT priority - Check ETFMS wiki for more info).
 
 ## When?
 Automatic complete processings run every 2 minutes.
