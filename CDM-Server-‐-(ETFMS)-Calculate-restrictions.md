@@ -51,7 +51,7 @@ At the end, we evaluate both result:
 - Worst delay than previous calculations can occur in all the cases, except when "REA" is set.
 
 Notes:
-- SUSP planes and planes with ATOT will NOT be taken into account to trigger a calculation but will be considered in the airspace.
+- Planes with ATOT will NOT be taken into account to trigger a calculation but will be considered in the airspace.
 - EVENT planes will be in the top of the list (Configured by citypair in the ATM Panel dashboard) to be able to get less delays and try to avoid as much as possible restrictions.
 - Excluded planes are not entering ETFMS calculations. Meaning that they will never be affected by any regulation.
 
