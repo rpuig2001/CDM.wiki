@@ -110,6 +110,39 @@ REQTOBT, EXCLUDED and AOBT are set using this endpoint:
 * REQTOBT/1533/PILOT - REQTOBT/NULL/NULL (to clear)
 * EXCLUDED/1 - EXCLUDED/0
 * AOBT/1642 - AOBT/NULL (to clear)
+
+---
+
+### `POST /ifps/prediction`
+
+Set CDM data for IFPS slot service.
+
+| Parameter | In     | Type    | Required |
+|-----------|--------|---------|----------|
+|           | Body   | string  | Yes      | 
+
+Body example:
+
+```
+[
+    {
+      "cid": 0,
+      "callsign": "TGW939",
+      "flight_plan": {
+        "flight_rules": "I",
+        "aircraft_short": "A320",
+        "departure": "VHHH",
+        "arrival": "WSSS",
+        "cruise_tas": "468",
+        "altitude": "34000",
+        "deptime": "0745",
+        "enroute_time": "0336",
+        "route": "PECAN V12 EPDOS L642 EPKAL/K0867S1040 L642 EXOTO/K0865F350 L642 KARAN/K0857F360 L642 ESPOB/N0460F360 Q801 ESBUM/N0457F370 Q802 ELALO ELALO1A"
+      }
+    }
+]
+```
+
 ---
 
 ### `POST /slotService/ifps`
@@ -236,6 +269,58 @@ Remove a restriction from ETFMS airspace.
 
 ---
 
+### `POST /etfms/addTrafficVolume`
+
+Add or edit a Traffic Volume 
+| Parameter | In     | Type   | Required | Example |
+|-----------|--------|--------|----------|---------|
+| id        | query  | string | Yes      | LE-BAPP |
+| volumes   | query  | string | Yes      |LE-BL1,LE-BL2,LE-BL3|
+| hourly    | query  | string | Yes      | 35      |
+| occupancy | query  | string | Yes      | 10      |
+| status    | query  | string | Yes      | 1       |
+| x-api-key | header | string | Yes      | key     |
+
+---
+
+### `POST /etfms/addTrafficVolumeRestriction`
+
+Add or edit a Traffic Volume Restriction (timestamp must be the one kept to edit instead of create a new one)
+| Parameter | In     | Type   | Required | Example |
+|-----------|--------|--------|----------|---------|
+| id        | query  | string | Yes      | LE-BAPP |
+| start     | query  | string | Yes      | 1000    |
+| end       | query  | string | Yes      | 1200    |
+| value     | query  | string | Yes      | 30      |
+| type      | query  | string | Yes      |ENR_OCCUPANCY| (ENR-OCCUPANCY or ENR-HOURLY)
+| reason    | query  | string | Yes      | STAFFING|
+|deleteLater| query  | string | Yes      | false   |
+| timestamp | query  | string | Yes      | 1653345 |
+| x-api-key | header | string | Yes      | key     |
+
+---
+
+### `POST /etfms/removeTrafficVolume`
+
+Removes a Traffic Volume 
+| Parameter | In     | Type   | Required | Example |
+|-----------|--------|--------|----------|---------|
+| id        | query  | string | Yes      | LE-BAPP |
+| x-api-key | header | string | Yes      | key     |
+
+---
+
+### `POST /etfms/removeTrafficVolumeRestriction`
+
+Removes a Traffic Volume 
+| Parameter | In     | Type   | Required | Example |
+|-----------|--------|--------|----------|---------|
+| id        | query  | string | Yes      | LE-BAPP |
+| timestamp | query  | string | Yes      | 1653345 |
+| x-api-key | header | string | Yes      | key     |
+
+---
+
 ### `GET /etfms/airspaces`
 
 Get ETFMS airspaces.  
@@ -267,6 +352,15 @@ Get ETFMS airport occupancy by airport.
 | Parameter | In     | Type   | Required | Example |
 |-----------|--------|--------|----------|---------|
 | airport   | query  | string | No       | LEPA    |
+
+---
+
+### `GET /etfms/trafficVolumes`
+
+Get all traffic volumes.  
+| Parameter | In     | Type   | Required | Example |
+|-----------|--------|--------|----------|---------|
+| active    | query  | string | No       | true    | (By default is False. If true returns only active Traffic Volumes)
 
 ---
 
@@ -310,4 +404,4 @@ Check CID for a plane.
 
 ---
 
-_Last updated: 2025-07-04_
+_Last updated: 2025-12-18_
