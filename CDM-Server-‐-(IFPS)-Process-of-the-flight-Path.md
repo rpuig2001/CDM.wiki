@@ -209,6 +209,7 @@ Event flights:
 - Are subject to other restrictions (due to ETFMS or ECFMP calculations).
 - Have "priority" over non-event traffic when it comes to calculations (EVENT priority - Check ETFMS wiki for more info).
 
+
 ## ECFMP restrictions
 The IFPS processes "Gound Stop" and "Mandatory Routes".
 * Ground Stop:
@@ -221,3 +222,9 @@ isInvalid flag will be set to true.
 
 ## When?
 Automatic complete processings run every 2 minutes.
+
+## FLS types
+* FLS-NRA: Not Reported As Airborne.
+* FLS-CDM: Triggered by CDM.
+* FLS-MR: Mandatory Route.
+* FLS-GS: Ground Stop.
