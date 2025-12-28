@@ -88,11 +88,11 @@ A-DPI to update TOBT+Taxi in the ETFMS system.
 
 | Parameter | In     | Type    | Required | Example   |
 |-----------|--------|---------|----------|-----------|
-| callsign  | query  | string  | No       | WAT4799   |
-| taxi      | query  | integer | No       | 10        |
-| tobt      | query  | integer | No       | 2036      |
-| cdmSts    | query  | string  | No       |           |
-| x-api-key | header | string  | No       | key       |
+| callsign  | query  | string  | Yes       | WAT4799   |
+| taxi      | query  | integer | Yes       | 10        |
+| tobt      | query  | integer | Yes       | 2036      |
+| cdmSts    | query  | string  |  No       |           |
+| x-api-key | header | string  | Yes       | key       |
 
 ---
 
