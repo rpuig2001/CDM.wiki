@@ -226,6 +226,7 @@ Automatic complete processings run every 2 minutes.
 ## cdmSts Values
 * REA: Ready for improvement. With this Status, an Allocated CTOT can never be worst.
 * SUSP: Flight is suspended
+* ATC_ACTIV: Flight is already in movement. Automatically set when AOBT is set.
 (Check /ifps/setCdmSts for more information about input values by API endpoint)
 
 ## ATFCM Status
