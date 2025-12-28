@@ -223,8 +223,12 @@ isInvalid flag will be set to true.
 ## When?
 Automatic complete processings run every 2 minutes.
 
-## FLS types
-* FLS-NRA: Not Reported As Airborne.
-* FLS-CDM: Triggered by CDM.
-* FLS-MR: Mandatory Route.
-* FLS-GS: Ground Stop.
+## ATFCM Status
+* FLS-NRA: Flight Suspended due to Not Reported As Airborne.
+* FLS-CDM: Flight Suspended Triggered by CDM.
+* FLS-MR: Glight Suspended due to Mandatory Route.
+* FLS-GS: Flight Suspended due to Ground Stop.
+* DES: Flight is De-Suspended
+* SAM: Slot (CTOT) Allocated - Slot Allocation Message.
+* SRM: Slot (CTOT) updated - Slot Revision Message.
+* SLC: Slot (CTOT) Not applicable anymore - Slot Cancellation.
