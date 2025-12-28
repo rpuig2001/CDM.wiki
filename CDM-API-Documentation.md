@@ -84,7 +84,7 @@ _No parameters._
 
 ### `POST /ifps/cdm`
 
-Submit CDM data to IFPS.
+A-DPI to update TOBT+Taxi in the ETFMS system.
 
 | Parameter | In     | Type    | Required | Example   |
 |-----------|--------|---------|----------|-----------|
