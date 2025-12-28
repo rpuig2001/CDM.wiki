@@ -223,6 +223,10 @@ isInvalid flag will be set to true.
 ## When?
 Automatic complete processings run every 2 minutes.
 
+## cdmSts Values
+* REA: Ready for improvement. With this Status, an Allocated CTOT can never be worst.
+* SUSP: Flight is suspended (Only relevant to display the SUSP status in CDM Plugin).
+
 ## ATFCM Status
 * FLS-NRA: Flight Suspended due to Not Reported As Airborne.
 * FLS-CDM: Flight Suspended Triggered by CDM.
