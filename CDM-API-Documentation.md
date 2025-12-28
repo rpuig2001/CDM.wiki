@@ -84,7 +84,7 @@ _No parameters._
 
 ### `POST /ifps/cdm`
 
-A-DPI to update TOBT+Taxi in the ETFMS system.
+A-DPI to update TOBT+Taxi in the ATFCM system.
 
 | Parameter | In     | Type    | Required | Example   |
 |-----------|--------|---------|----------|-----------|
@@ -109,10 +109,12 @@ Set CDM status in IFPS.
 | cdmSts    | query  | string | No       | REA     |
 | x-api-key | header | string | No       | key     |
 
-REQTOBT, EXCLUDED and AOBT are set using this endpoint:
-* REQTOBT/1533/PILOT - REQTOBT/NULL/NULL (to clear)
-* EXCLUDED/1 - EXCLUDED/0
-* AOBT/1642 - AOBT/NULL (to clear)
+Possible cdmSts:
+* SUSP: Triggers FLS-CDM Suspension.
+* REA: Triggers Ready for Improvement.
+* REQTOBT/1533/PILOT - REQTOBT/NULL/NULL (to clear): Sets or removes Requested TOBT.
+* EXCLUDED/1 - EXCLUDED/0: Sets Flight to Excluded of ATFCM measures.
+* AOBT/1642 - AOBT/NULL (to clear): Sets AOBT in ATFCM system.
 
 ---
 
