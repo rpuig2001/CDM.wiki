@@ -226,7 +226,7 @@ Automatic complete processings run every 2 minutes.
 ## cdmSts Values
 * REA: Ready for improvement. With this Status, an Allocated CTOT can never be worst.
 * SUSP: Flight is suspended
-(Check /ifps/cdmSts for more information about input values by API endpoint)
+(Check /ifps/setCdmSts for more information about input values by API endpoint)
 
 ## ATFCM Status
 * FLS-NRA: Flight Suspended due to Not Reported As Airborne.
