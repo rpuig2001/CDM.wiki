@@ -89,10 +89,13 @@ A-DPI to update TOBT+Taxi in the ETFMS system.
 | Parameter | In     | Type    | Required | Example   |
 |-----------|--------|---------|----------|-----------|
 | callsign  | query  | string  | Yes       | WAT4799   |
-| taxi      | query  | integer | Yes       | 10        |
+| taxi      | query  | integer | No       | 10        |
 | tobt      | query  | integer | Yes       | 2036      |
 | cdmSts    | query  | string  |  No       |           |
 | x-api-key | header | string  | Yes       | key       |
+
+- If TOBT is empty (‘’), tobt will be removed and taxi will be reset to 15.
+- If taxi is not provided, the previous stored taxi will be used. If not previously provided, 15 will be the default time.
 
 ---
 
