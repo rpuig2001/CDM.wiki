@@ -225,7 +225,8 @@ Automatic complete processings run every 2 minutes.
 
 ## cdmSts Values
 * REA: Ready for improvement. With this Status, an Allocated CTOT can never be worst.
-* SUSP: Flight is suspended
+* SUSP: Flight is suspended.
+* COMPLY: Flight was detected airborne between CTOT +/- 15 minutes. In case of non-CTOT, then TOBT/EOBT + EXOT is used as a TOT.
 
 (Check /ifps/setCdmSts for more information about input values by API endpoint)
 
