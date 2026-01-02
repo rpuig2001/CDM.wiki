@@ -213,11 +213,11 @@ Event flights:
 ## ECFMP restrictions
 The IFPS processes "Gound Stop" and "Mandatory Routes".
 * Ground Stop:
-If the departure airport of the flight is affected by a Ground Stop measure, the flight will automatically be suspended "FLS" and a CTOT at timeNow + 3h will be created.
+If the departure airport of the flight is affected by a Ground Stop measure, the flight will automatically be suspended "FLS".
 isInvalid flag will be set to true.
 
 * Mandatory Routes:
-If a Mandatory route ECFMP restriction applies to the flight. The flight must have a compilant route. If it does not, the flight will automatically be suspended "FLS" and a CTOT at timeNow + 3h will be created.
+If a Mandatory route ECFMP restriction applies to the flight. The flight must have a compilant route. If it does not, the flight will automatically be suspended "FLS".
 isInvalid flag will be set to true.
 
 ## When?
