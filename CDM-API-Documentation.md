@@ -93,12 +93,12 @@ Set CDM status in IFPS.
 | x-api-key | header | string | No       | key     |
 
 Possible values:
-* OBT: Set Off Block Time from a CDM System.
-> Set only OBT: `OBT/1200` (Taxi time will be default 15 in that case, if not previously provided.)
+* TOBT: Set Off Block Time from a CDM System.
+> Set only TOBT: `TOBT/1200` (Taxi time will be default 15 in that case, if not previously provided.)
 
-> Set OBTand EXOT: `OBT/1100/11`.
+> Set TOBT and EXOT: `TOBT/1100/11`.
 
-> Remove OBT: `OBT/NULL`.
+> Remove TOBT: `TOBT/NULL`.
 
 * TOT: Set Take Off Time from a CDM System.
 > Set only TOT: `TOT/1200` (Taxi time will be default 15 in that case, if not previously provided.)
