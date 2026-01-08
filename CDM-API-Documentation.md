@@ -167,7 +167,7 @@ Body example:
 
 ---
 
-### `POST /slotService/ifps`
+### `POST /ifps/setCdmData`
 
 Set CDM data for IFPS slot service.
 
@@ -339,6 +339,65 @@ Removes a Traffic Volume
 |-----------|--------|--------|----------|---------|
 | id        | query  | string | Yes      | LE-BAPP |
 | timestamp | query  | string | Yes      | 1653345 |
+| x-api-key | header | string | Yes      | key     |
+
+---
+
+### `GET /etfms/scenarios`
+
+Get ETFMS scenarios.  
+| Parameter | In     | Type   | Required | Example |
+|-----------|--------|--------|----------|---------|
+| active    | query  | string | Yes      | false  |
+
+---
+
+### `POST /etfms/addScenario`
+
+Add or edit an Scenario 
+| Parameter | In     | Type   | Required | Example |
+|-----------|--------|--------|----------|---------|
+| id        | query  | string | Yes      | LE-BCNEVENT |
+| active    | query  | string | Yes      | true |
+| useBookedPositions| query  | string | Yes      | true |
+| positions | query  | string | Yes      | LEBL_APP,LEBL_F_APP |
+| nopositions | query  | string | Yes      | LEBL_2_APP,LEBL_3_APP,LEBL_4_APP       |
+| times | query  | string | Yes      | [[0,"1000","1200"],[0,"1500","1700"]]       |
+| trafficVolumes | query  | string | Yes      | LE-TV1,LE-TV2       |
+| x-api-key | header | string | Yes      | key     |
+
+---
+
+### `POST /etfms/removeScenario`
+
+Remove an Scenario
+| Parameter | In     | Type   | Required | Example |
+|-----------|--------|--------|----------|---------|
+| id        | query  | string | Yes      | LE-BCNEVENT |
+| x-api-key | header | string | Yes      | key     |
+
+---
+
+### `POST /etfms/addScenarioTimes`
+
+Add an Scenario time
+| Parameter | In     | Type   | Required | Example |
+|-----------|--------|--------|----------|---------|
+| id        | query  | string | Yes      | LE-BCNEVENT |
+| start | query  | string | Yes      | 1000 |
+| end | query  | string | Yes      | 1200 |
+| x-api-key | header | string | Yes      | key     |
+
+---
+
+### `POST /etfms/removeScenarioTimes`
+
+Remove an Scenario period
+| Parameter | In     | Type   | Required | Example |
+|-----------|--------|--------|----------|---------|
+| id        | query  | string | Yes      | LE-BCNEVENT |
+| start | query  | string | Yes      | 1000 |
+| end | query  | string | Yes      | 1200 |
 | x-api-key | header | string | Yes      | key     |
 
 ---
