@@ -99,22 +99,49 @@ A-DPI to update TOBT+Taxi in the ATFCM system.
 
 ---
 
-### `POST /ifps/setCdmStatus`
+### `POST /ifps/dpi`
 
 Set CDM status in IFPS.
 
 | Parameter | In     | Type   | Required | Example |
 |-----------|--------|--------|----------|---------|
 | callsign  | query  | string | No       | CSTVJ   |
-| cdmSts    | query  | string | No       | REA     |
+| value     | query  | string | No       | TOT/1200/11   |
 | x-api-key | header | string | No       | key     |
 
-Possible cdmSts:
+Possible values:
+* TOT: Set Take Off Time from a CDM System.
+> Set only TOT: `TOT/1200` (Taxi time will be default 15 in that case, if not previously provided.)
+
+> Set TOT and EXOT: `TOT/1200/11`.
+
+> Remove TOT: `TOT/NULL`.
+
 * SUSP: Triggers FLS-CDM Suspension.
-* REA: Triggers Ready for Improvement.
-* REQTOBT/1533/PILOT - REQTOBT/NULL/NULL (to clear): Sets or removes Requested TOBT.
-* EXCLUDED/1 - EXCLUDED/0: Sets Flight to Excluded of ATFCM measures.
-* AOBT/1642 - AOBT/NULL (to clear): Sets AOBT in ATFCM system.
+> Set: `SUSP`.
+
+* REA: Sets or removes flight as Ready for Improvement.
+> Set: `REA/1`.
+
+> Remove: `REA/0`
+
+
+* REQTOBT: Sets or removes Requested TOBT.
+> Set tobt 1533 from pilot: `REQTOBT/1533/PILOT.
+
+> Set tobt 1533 from ATC: `REQTOBT/1533/ATC.
+
+> Clear tobt and type: `REQTOBT/NULL/NULL.
+
+* EXCLUDED: Set/Removes Flight as Excluded of ATFCM measures.
+> Set: `EXCLUDED/1`.
+
+> Remove: `EXCLUDED/0`
+
+* AOBT: Sets/Clears AOBT in ATFCM system.
+> Set: `AOBT/1642`.
+
+> Clear: `AOBT/NULL`
 
 ---
 
