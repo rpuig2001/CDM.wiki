@@ -227,7 +227,7 @@ Automatic complete processings run every 2 minutes.
 * REA: Ready for improvement. With this Status, an Allocated CTOT can never be worst.
 * FLS-***: Flight is suspended, all possible codes in "ATFCM Status" section.
 * COMPLY: Flight was detected airborne between CTOT +/- 15 minutes. In case of non-CTOT, then TOBT/EOBT + EXOT is used as a TOT.
-* AITB: Flight was processed when was already airborne (Meaning that the pilot connected when airborne).
+* AIRB: Flight was processed when was already airborne (Meaning that the pilot connected when airborne).
 
 (Check /ifps/setCdmSts for more information about input values by API endpoint)
 
