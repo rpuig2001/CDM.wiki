@@ -223,6 +223,10 @@ isInvalid flag will be set to true.
 ## When?
 Automatic complete processings run every 2 minutes.
 
+## Flight Plan Disconnection
+A Flight Plan will be removed from the system after 10 min of disconnection.
+In case the Flight Plan is filed again after a removal. Flight will be considered as AIRB (Connected as Airborne).
+
 ## cdmSts Values
 * REA: Ready for improvement. With this Status, an Allocated CTOT can never be worst.
 * FLS-***: Flight is suspended, all possible codes in "ATFCM Status" section.
