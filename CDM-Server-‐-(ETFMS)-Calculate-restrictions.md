@@ -74,12 +74,13 @@ In case of a new TOBT/TOT provided by a DPI, the system will:
 
 Example:
 1. TOBT:1500 CTOT:1530.
-1. DPI sent with new TOBT 1505.
-1. System here will recalculate if possible a CTOT improvement. If not, CTOT 1535 will be used (Due to TOBT difference <= 10min).
+2. DPI sent with new TOBT 1505.
+3. System here will recalculate if possible a CTOT improvement. If not, CTOT 1535 will be used (Due to TOBT difference <= 10min).
+4. If pilot is ready. Set REA status ASAP to avoid losing the CTOT during one of the next automatic calculations.
 
 ***
 
 
 1. TOBT:1500 CTOT:1530.
-1. DPI sent with new TOBT 1515.
-1. System here will recalculate for a different CTOT based on the TOBT. It can improve or be worst (Due to TOBT difference > 10min).
+2. DPI sent with new TOBT 1515.
+3. System here will recalculate for a different CTOT based on the TOBT. It can improve or be worst (Due to TOBT difference > 10min).
