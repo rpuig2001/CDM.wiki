@@ -57,3 +57,25 @@ Notes:
 
 ## When?
 Automatic complete calculations run every minute or when triggered for an specific plane by a local ACDM.
+
+## DPIs
+There are the following DPIs:
+- TOBT: Set Off Block Time from a CDM System.
+- TOT: Set Take Off Time from a CDM System.
+- SUSP: Triggers FLS-CDM Suspension.
+- REA: Sets or removes flight as Ready for Improvement.
+- REQTOBT: Sets or removes Requested TOBT (Sets TOBT and additionally connects to the CDM Plugin to update TOBT there).
+- EXCLUDED: Set/Removes Flight as Excluded of ATFCM measures.
+- AOBT: Sets/Clears AOBT in ATFCM system.
+
+In case of a new TOBT/TOT provided by a DPI, the system will:
+- In case the TOBT difference between the latest and the new is more than 10 minutes. It will completely recalculate allowing a worst CTOT.
+- In case the TOBT difference between the latest and the new is less or equal than 10 minutes and a CTOT exists. It will extend the actual CTOT to the difference of TOBT and not allowing a worst CTOT.
+Example:
+1. TOBT:1500 CTOT:1530.
+2. DPI sent with new TOBT 1505.
+3. System here will recalculate if possible a CTOT improvement. If not, CTOT 1535 will be used (Due to TOBT difference <= 10min).
+
+1. TOBT:1500 CTOT:1530.
+2. DPI sent with new TOBT 1515.
+3. System here will recalculate for a different CTOT based on the TOBT. It can improve or be worst (Due to TOBT difference > 10min).
