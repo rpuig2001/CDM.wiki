@@ -62,6 +62,7 @@ Automatic complete calculations run every minute or when triggered for an specif
 There are the following DPIs:
 - TOBT: Set Off Block Time from a CDM System.
 - TOT: Set Take Off Time from a CDM System.
+- DLA: Sends a DLA message with a new Off Blocks Time (As a difference from TOBT and TOT DPIs, it does not trigger a direct ETFMS calculation for a possible CTOT).
 - SUSP: Triggers FLS-CDM Suspension.
 - REA: Sets or removes flight as Ready for Improvement.
 - REQTOBT: Sets or removes Requested TOBT (Sets TOBT and additionally connects to the CDM Plugin to update TOBT there).
