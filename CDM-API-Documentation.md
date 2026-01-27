@@ -107,6 +107,9 @@ Possible values:
 
 > Remove TOT: `TOT/NULL`.
 
+* DLA: Sends a DLA message with a new Off Blocks Time (As a difference from TOBT and TOT DPIs, it does not trigger a direct ETFMS calculation for a possible CTOT).
+> Send DLA: `DLA/1200`.
+
 * SUSP: Triggers FLS-CDM Suspension.
 > Set: `SUSP`.
 
