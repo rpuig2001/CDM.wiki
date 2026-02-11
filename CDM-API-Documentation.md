@@ -427,7 +427,7 @@ Get ETFMS airspace occupancy by airspace.
 
 ### `GET /etfms/airports`
 
-Get ETFMS airports.  
+Get ETFMS airport counts.  
 _No parameters._
 
 ---
@@ -464,6 +464,22 @@ Get all ETFMS restrictions.
 | Parameter | In     | Type   | Required | Example |
 |-----------|--------|--------|----------|---------|
 |   type    | query  | string | No       |   ARR   |
+
+---
+
+### `GET /etfms/getCadAirports`
+
+Get all Airports from the ETFMS system.  
+_No parameters._
+
+---
+
+### `GET /etfms/getCadAirport`
+
+Get an specific Airport from the ETFMS system.  
+| Parameter | In     | Type   | Required | Example |
+|-----------|--------|--------|----------|---------|
+|   icao    | query  | string | No       |  LEBL   |
 
 ---
 
