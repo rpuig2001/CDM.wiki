@@ -121,6 +121,11 @@ Possible values:
 
 > Remove: `REA/0`
 
+* SIR: Slot Improvement Request.
+> Set: `SIR/1`.
+
+> Remove: `SIR/0`
+
 
 * REQTOBT: Sets or removes Requested TOBT (Sets TOBT and additionally connects to the CDM Plugin to update TOBT there).
 > Set tobt 1533 from pilot: `REQTOBT/1533/PILOT.
