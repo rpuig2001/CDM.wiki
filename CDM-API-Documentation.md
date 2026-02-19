@@ -121,7 +121,7 @@ Possible values:
 
 > Remove: `REA/0`
 
-* SIR: Slot Improvement Request.
+* SIR: Slot Improvement Request - Only for exceptional which require high priority.
 > Set: `SIR/1`.
 
 > Remove: `SIR/0`
