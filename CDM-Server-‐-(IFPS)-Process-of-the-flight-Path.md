@@ -26,7 +26,7 @@ We get an aircraft from VATSIM datafeed:
 ## First checks
 First checks to proceed with the calculation:
 1. FPL is IFR? - Expected **YES**.
-2. FPL departs or arrives from specied zone `['BI','EB','ED','EE','EF','EG','EI','EH','EK','EL','EN','EP','ES','ET','EV','EY','GC','LE','LF','LG','LC','LH','LI','LJ','LK','LM','LO','LP','LS','LZ','LD','LT','DA','DC','GM',]` - Expected **YES**.
+2. FPL departs or arrives from specied zone `BI,CY,DA,DC,DG,DI,DN,DT,DX,EB,ED,EE,EF,EG,EH,EI,EK,EL,EN,EP,ES,ET,EV,EY,FA,FC,FI,FK,FL,FM,FO,FP,FS,FW,FX,FZ,GA,GC,GL,GM,GO,GQ,GV,HK,HT,HU,LC,LD,LE,LF,LG,LH,LI,LJ,LK,LM,LO,LP,LR,LS,LT,LZ,OB,OK,VH,VM,WS` - Expected **YES**.
 
 ## Process the flight-path
 ITEM15 is processed
@@ -43,157 +43,234 @@ With all the above we can calculate a path
 
 ```
 {
-        "airspaces": [
-            {
-                "airspace": "LECB-CCU1",
-                "capacity": [
-                    [
-                        "LE-CCC",
-                        14
-                    ],
-                    [
-                        "LE-RE",
-                        999
-                    ],
-                    [
-                        "LE-RN",
-                        999
-                    ]
-                ],
-                "entryTime": "1515",
-                "exitTime": "1519",
-                "reason": ""
-            },
-            {
-                "airspace": "LECB-VNI1",
-                "capacity": [
-                    [
-                        "LE-VNI",
-                        14
-                    ],
-                    [
-                        "LE-RE",
-                        999
-                    ],
-                    [
-                        "LE-RN",
-                        999
-                    ]
-                ],
-                "entryTime": "1519",
-                "exitTime": "1523",
-                "reason": ""
-            },
-            {
-                "airspace": "UIR_RAW",
-                "capacity": [
-                    [
-                        "LF-RAW",
-                        22
-                    ]
-                ],
-                "entryTime": "1523",
-                "exitTime": "1539",
-                "reason": ""
-            },
-            {
-                "airspace": "UIR_RAE",
-                "capacity": [
-                    [
-                        "LF-RAE",
-                        20
-                    ]
-                ],
-                "entryTime": "1539",
-                "exitTime": "1553",
-                "reason": ""
-            },
-            {
-                "airspace": "LSAG",
-                "capacity": [
-                    [
-                        "LS-AG",
-                        20
-                    ]
-                ],
-                "entryTime": "1553",
-                "exitTime": "1612",
-                "reason": ""
-            },
-            {
-                "airspace": "LSAZ",
-                "capacity": [
-                    [
-                        "LS-AZ",
-                        20
-                    ]
-                ],
-                "entryTime": "1612",
-                "exitTime": "1628",
-                "reason": ""
-            },
-            {
-                "airspace": "EDUU-TGO",
-                "capacity": [
-                    [
-                        "ED-TGO",
-                        14
-                    ]
-                ],
-                "entryTime": "1625",
-                "exitTime": "1638",
-                "reason": ""
-            },
-            {
-                "airspace": "EDUU-WUR",
-                "capacity": [
-                    [
-                        "ED-WUR",
-                        12
-                    ]
-                ],
-                "entryTime": "1638",
-                "exitTime": "1647",
-                "reason": ""
-            },
-            {
-                "airspace": "EDUU-FUL",
-                "capacity": [
-                    [
-                        "ED-FUL",
-                        12
-                    ]
-                ],
-                "entryTime": "1647",
-                "exitTime": "1654",
-                "reason": ""
-            },
-            {
-                "airspace": "EDUU-SAL",
-                "capacity": [
-                    [
-                        "ED-SAL",
-                        15
-                    ]
-                ],
-                "entryTime": "1654",
-                "exitTime": "1700",
-                "reason": ""
-            },
-            {
-                "airspace": "EDMM-HOF",
-                "capacity": [
-                    [
-                        "ED-HOF",
-                        10
-                    ]
-                ],
-                "entryTime": "1700",
-                "exitTime": "1705",
-                "reason": ""
-            }
-        ]
-    }
+    "airspaces": [
+        {
+            "airspace": "ED-HAM",
+            "reqEntryTime": "1115",
+            "reqExitTime": "1123",
+            "calcEntryTime": "1049",
+            "calcExitTime": "1057",
+            "actualEntryTime": "1054",
+            "actualExitTime": "1057"
+        },
+        {
+            "airspace": "ED-ALRHEI",
+            "reqEntryTime": "1123",
+            "reqExitTime": "1127",
+            "calcEntryTime": "1058",
+            "calcExitTime": "1102",
+            "actualEntryTime": "1057",
+            "actualExitTime": "1102"
+        },
+        {
+            "airspace": "ED-EDWW-ALR",
+            "reqEntryTime": "1123",
+            "reqExitTime": "1127",
+            "calcEntryTime": "1058",
+            "calcExitTime": "1102",
+            "actualEntryTime": "1057",
+            "actualExitTime": "1102"
+        },
+        {
+            "airspace": "ED-EDWW-EMS",
+            "reqEntryTime": "1127",
+            "reqExitTime": "1129",
+            "calcEntryTime": "1102",
+            "calcExitTime": "1104",
+            "actualEntryTime": "",
+            "actualExitTime": ""
+        },
+        {
+            "airspace": "ED-EMSHRZ",
+            "reqEntryTime": "1127",
+            "reqExitTime": "1129",
+            "calcEntryTime": "1102",
+            "calcExitTime": "1104",
+            "actualEntryTime": "",
+            "actualExitTime": ""
+        },
+        {
+            "airspace": "ED-CELSOL",
+            "reqEntryTime": "1129",
+            "reqExitTime": "1142",
+            "calcEntryTime": "1104",
+            "calcExitTime": "1117",
+            "actualEntryTime": "1102",
+            "actualExitTime": "1117"
+        },
+        {
+            "airspace": "ED-EDUUC",
+            "reqEntryTime": "1142",
+            "reqExitTime": "1157",
+            "calcEntryTime": "1117",
+            "calcExitTime": "1132",
+            "actualEntryTime": "1117",
+            "actualExitTime": ""
+        },
+        {
+            "airspace": "ED-FUFFNT",
+            "reqEntryTime": "1142",
+            "reqExitTime": "1157",
+            "calcEntryTime": "1117",
+            "calcExitTime": "1132",
+            "actualEntryTime": "1117",
+            "actualExitTime": ""
+        },
+        {
+            "airspace": "ED-GG35H",
+            "reqEntryTime": "1142",
+            "reqExitTime": "1157",
+            "calcEntryTime": "1117",
+            "calcExitTime": "1132",
+            "actualEntryTime": "1117",
+            "actualExitTime": ""
+        },
+        {
+            "airspace": "ED-GG3H",
+            "reqEntryTime": "1142",
+            "reqExitTime": "1157",
+            "calcEntryTime": "1117",
+            "calcExitTime": "1132",
+            "actualEntryTime": "1117",
+            "actualExitTime": ""
+        },
+        {
+            "airspace": "ED-FUL",
+            "reqEntryTime": "1142",
+            "reqExitTime": "1149",
+            "calcEntryTime": "1115",
+            "calcExitTime": "1122",
+            "actualEntryTime": "1117",
+            "actualExitTime": "1122"
+        },
+        {
+            "airspace": "ED-FFM",
+            "reqEntryTime": "1149",
+            "reqExitTime": "1157",
+            "calcEntryTime": "1122",
+            "calcExitTime": "1130",
+            "actualEntryTime": "1122",
+            "actualExitTime": ""
+        },
+        {
+            "airspace": "ED-GG24H",
+            "reqEntryTime": "1157",
+            "reqExitTime": "1210",
+            "calcEntryTime": "1130",
+            "calcExitTime": "1143",
+            "actualEntryTime": "",
+            "actualExitTime": ""
+        },
+        {
+            "airspace": "ED-GG2H",
+            "reqEntryTime": "1157",
+            "reqExitTime": "1210",
+            "calcEntryTime": "1130",
+            "calcExitTime": "1143",
+            "actualEntryTime": "",
+            "actualExitTime": ""
+        },
+        {
+            "airspace": "ED-EDUUW",
+            "reqEntryTime": "1157",
+            "reqExitTime": "1203",
+            "calcEntryTime": "1130",
+            "calcExitTime": "1136",
+            "actualEntryTime": "",
+            "actualExitTime": ""
+        },
+        {
+            "airspace": "ED-SLN",
+            "reqEntryTime": "1157",
+            "reqExitTime": "1203",
+            "calcEntryTime": "1130",
+            "calcExitTime": "1136",
+            "actualEntryTime": "",
+            "actualExitTime": ""
+        },
+        {
+            "airspace": "ED-WUTASL",
+            "reqEntryTime": "1157",
+            "reqExitTime": "1203",
+            "calcEntryTime": "1130",
+            "calcExitTime": "1136",
+            "actualEntryTime": "",
+            "actualExitTime": ""
+        },
+        {
+            "airspace": "ED-BAD",
+            "reqEntryTime": "1203",
+            "reqExitTime": "1210",
+            "calcEntryTime": "1136",
+            "calcExitTime": "1143",
+            "actualEntryTime": "",
+            "actualExitTime": ""
+        },
+        {
+            "airspace": "ED-GG2",
+            "reqEntryTime": "1203",
+            "reqExitTime": "1210",
+            "calcEntryTime": "1136",
+            "calcExitTime": "1143",
+            "actualEntryTime": "",
+            "actualExitTime": ""
+        },
+        {
+            "airspace": "ED-GG24",
+            "reqEntryTime": "1203",
+            "reqExitTime": "1210",
+            "calcEntryTime": "1136",
+            "calcExitTime": "1143",
+            "actualEntryTime": "",
+            "actualExitTime": ""
+        },
+        {
+            "airspace": "LS-ZALL",
+            "reqEntryTime": "1210",
+            "reqExitTime": "1218",
+            "calcEntryTime": "1143",
+            "calcExitTime": "1151",
+            "actualEntryTime": "",
+            "actualExitTime": ""
+        },
+        {
+            "airspace": "LS-ZNE",
+            "reqEntryTime": "1210",
+            "reqExitTime": "1218",
+            "calcEntryTime": "1143",
+            "calcExitTime": "1151",
+            "actualEntryTime": "",
+            "actualExitTime": ""
+        },
+        {
+            "airspace": "LS-ZSWNE",
+            "reqEntryTime": "1210",
+            "reqExitTime": "1218",
+            "calcEntryTime": "1143",
+            "calcExitTime": "1151",
+            "actualEntryTime": "",
+            "actualExitTime": ""
+        },
+        {
+            "airspace": "LS-ZN",
+            "reqEntryTime": "1210",
+            "reqExitTime": "1216",
+            "calcEntryTime": "1143",
+            "calcExitTime": "1149",
+            "actualEntryTime": "",
+            "actualExitTime": ""
+        },
+        {
+            "airspace": "LS-ZE",
+            "reqEntryTime": "1216",
+            "reqExitTime": "1218",
+            "calcEntryTime": "1149",
+            "calcExitTime": "1151",
+            "actualEntryTime": "",
+            "actualExitTime": ""
+        }
+    ]
+}
 ```
 
 ## Process the ETA
