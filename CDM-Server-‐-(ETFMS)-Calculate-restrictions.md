@@ -6,7 +6,7 @@ For each plane the provided TOBT or EOBT (If TOBT not existing) will be used as 
 All calculations (Airspace Occupancy, Airspace Entries, Arrival airport and ECFMP) are triggered for each calculation. All calculations must be passed and aligned with the assigned a CTOT.
 
 ## Airspace calculations
-### Occupancy
+### Occupancy (Occ)
 In that case we will count the amount of acfts that are in the corresponding airspace for each minute of the flight.
 In case the resulting count is more than defined, the plane will be delayed 5 minutes and the previous counter check will be triggered again.
 
@@ -15,13 +15,13 @@ If this is the last applicable regulation and no ID is available for the applica
 
 The CTOT will be Max 3h after the initial TTOT.
 
-### Entries
+### Entries (E60/20)
 In that case we will count the amount of acfts that are in the corresponding airspace in a time period of 20 min (00-20 / 20-40 / 40-60).
 In case the resulting count is more than defined, the plane will be delayed 5 minutes and the previous counter check will be triggered again.
 The above checks will be repeated until the counters are at or below the defined values.
 
 If this is the last applicable regulation and no ID is available for the applicable airspace, the 
- “mostPenalisingRegulation” will be displayed with “-H” at the end indicating the reason of Hourly Entries.
+ “mostPenalisingRegulation” will be displayed with “-E” at the end indicating the reason of Entries.
 
 The CTOT will be Max 3h after the initial TTOT.
 
