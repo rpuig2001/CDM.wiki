@@ -309,7 +309,7 @@ Add or edit a Traffic Volume
 |-----------|--------|--------|----------|---------|
 | id        | query  | string | Yes      | LE-BAPP |
 | volumes   | query  | string | Yes      |LE-BL1,LE-BL2,LE-BL3|
-| hourly    | query  | string | Yes      | 35      |
+| entries   | query  | string | Yes      | 35      |
 | occupancy | query  | string | Yes      | 10      |
 | status    | query  | string | Yes      | 1       |
 | x-api-key | header | string | Yes      | key     |
@@ -325,7 +325,7 @@ Add or edit a Traffic Volume Restriction (timestamp must be the one kept to edit
 | start     | query  | string | Yes      | 1000    |
 | end       | query  | string | Yes      | 1200    |
 | value     | query  | string | Yes      | 30      |
-| type      | query  | string | Yes      |ENR_OCCUPANCY| (ENR-OCCUPANCY or ENR-HOURLY)
+| type      | query  | string | Yes      |ENR_OCCUPANCY| (ENR-OCCUPANCY or ENR-ENTRIES)
 | reason    | query  | string | Yes      | STAFFING|
 |deleteLater| query  | string | Yes      | false   |
 | timestamp | query  | string | Yes      | 1653345 |
