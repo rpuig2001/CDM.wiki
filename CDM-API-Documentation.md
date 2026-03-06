@@ -1,6 +1,6 @@
-# CDM PROD API Documentation
+# vIFF API Documentation
 
-Welcome to the **CDM PROD** API documentation!  
+Welcome to the **vIFF** API documentation!  
 This page provides a comprehensive guide to available endpoints, parameters, and expected usage.  
 Inspired by Swagger/OpenAPI formatting for clarity.
 
