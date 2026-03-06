@@ -5,7 +5,7 @@ This page provides a comprehensive guide to available endpoints, parameters, and
 Inspired by Swagger/OpenAPI formatting for clarity.
 
 **Base URL:**  
-`https://cdm-server-production.up.railway.app`
+`https://viff-system.network/`
 
 ---
 
