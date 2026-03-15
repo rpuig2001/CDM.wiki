@@ -134,6 +134,11 @@ Possible values:
 
 > Clear tobt and type: `REQTOBT/NULL/NULL.
 
+* REQASRT: Sets or removes Requested ASRT (Sets ASRT and additionally connects to the CDM Plugin to update ASRT there).
+> Set asrt 1533: `REQASRT/1533.
+
+> Clear asrt`REQASRT/NULL.
+
 * EXCLUDED: Set/Removes Flight as Excluded of ATFCM measures.
 > Set: `EXCLUDED/1`.
 
