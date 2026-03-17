@@ -126,6 +126,11 @@ Possible values:
 
 > Remove: `SIR/0`
 
+* SWM: Slot Wanted Message - Fixes a CTOT for a flight (only when CTOT available).
+> Set: `SWM/1`.
+
+> Remove: `SWM/0`
+
 
 * REQTOBT: Sets or removes Requested TOBT (Sets TOBT and additionally connects to the CDM Plugin to update TOBT there).
 > Set tobt 1533 from pilot: `REQTOBT/1533/PILOT.
