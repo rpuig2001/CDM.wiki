@@ -131,6 +131,11 @@ Possible values:
 
 > Remove: `SWM/0`
 
+* EXTEND: Extends CTOT 10 minutes (Only if CTOT available and FPL already activated - ATC_ACTIV).
+> Set: `EXTEND/1`.
+
+> Remove: `EXTEND/0`
+
 
 * REQTOBT: Sets or removes Requested TOBT (Sets TOBT and additionally connects to the CDM Plugin to update TOBT there).
 > Set tobt 1533 from pilot: `REQTOBT/1533/PILOT.
