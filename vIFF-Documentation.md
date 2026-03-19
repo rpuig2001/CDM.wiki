@@ -131,7 +131,7 @@ Possible values:
 
 > Remove: `SWM/0`
 
-* EXTEND: Extends CTOT 10 minutes (Only if CTOT available and FPL already activated - ATC_ACTIV).
+* EXTEND: Extends CTOT 10 minutes (Only if CTOT available and FPL already activated - ATC_ACTIV). Only possible to trigger 1 extension.
 > Set: `EXTEND/1`.
 
 
