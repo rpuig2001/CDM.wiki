@@ -111,7 +111,6 @@ Possible DPI values:
 * EXTEND:
 > Set: 'EXTEND/1'.
 
-
 * REQTOBT:
 > Set tobt 1533 from pilot: 'REQTOBT/1533/PILOT'.
 > Set tobt 1533 from ATC: 'REQTOBT/1533/ATC'.
@@ -128,7 +127,6 @@ Possible DPI values:
 * AOBT:
 > Set: 'AOBT/1642'.
 > Clear: 'AOBT/NULL'
-
 ```
 
 In case of a new TOBT/TOT provided by a DPI, the system will:
