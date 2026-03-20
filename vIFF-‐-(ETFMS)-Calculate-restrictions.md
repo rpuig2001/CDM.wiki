@@ -60,15 +60,76 @@ Automatic complete calculations run every minute or when triggered for an specif
 
 ## DPIs
 There are the following DPIs:
-- TOBT: Set Off Block Time.
-- TOT: Set Take Off Time.
-- ATOT: Set Actual Take Off Time from.
+- TOBT: Off Block Time (TOBT)
+- TOT: Take Off Time.
+- ATOT: Actual Take Off Time from a CDM System (Is not required, as system already sets AOBT automatically when flights are detected airborne).
 - DLA: Sends a DLA message with a new Off Blocks Time (As a difference from TOBT and TOT DPIs, it does not trigger a direct ETFMS calculation for a possible CTOT).
 - SUSP: Triggers FLS-CDM Suspension.
-- REA: Sets or removes flight as Ready for Improvement.
-- REQTOBT: Sets or removes Requested TOBT (Sets TOBT and additionally connects to the CDM Plugin to update TOBT there).
-- EXCLUDED: Set/Removes Flight as Excluded of ATFCM measures.
-- AOBT: Sets/Clears AOBT in ATFCM system.
+- REA: Flight as Ready for Improvement.
+- SIR: Slot Improvement Request - Only for exceptional which require high priority.
+- SWM: Slot Wanted Message - Fixes a CTOT for a flight (only when CTOT available).
+- EXTEND: Extends CTOT 10 minutes (Only if CTOT available and FPL already activated - ATC_ACTIV). Only possible to trigger 1 extension.
+- REQTOBT: Requested TOBT (Sets TOBT and additionally connects to the CDM Plugin to update TOBT there).
+- REQASRT: Requested ASRT (Sets ASRT and additionally connects to the CDM Plugin to update ASRT there).
+- EXCLUDED: Flight as Excluded of ATFCM measures.
+- AOBT: AOBT in ATFCM system.
+
+Possible DPI values:
+```
+* TOBT:
+> Set only TOBT: 'TOBT/1200' (Taxi time will be default 15 in that case, if not previously provided.)
+> Set TOBT and EXOT: 'TOBT/1100/11'.
+> Remove TOBT: 'TOBT/NULL'.
+
+* TOT:
+> Set only TOT: 'TOT/1200' (Taxi time will be default 15 in that case, if not previously provided.)
+
+> Set TOT and EXOT: 'TOT/1200/11'.
+> Remove TOT: 'TOT/NULL'.
+
+* ATOT:
+> Set only ATOT: 'ATOT/1200'.
+
+* DLA:
+> Send DLA: 'DLA/1200'.
+
+* SUSP:
+> Set: 'SUSP'.
+
+* REA:
+> Set: 'REA/1'.
+> Remove: 'REA/0'
+
+* SIR:
+> Set: 'SIR/1'.
+> Remove: 'SIR/0'
+
+* SWM:
+> Set: 'SWM/1'.
+> Remove: 'SWM/0'
+
+* EXTEND:
+> Set: 'EXTEND/1'.
+
+
+* REQTOBT:
+> Set tobt 1533 from pilot: 'REQTOBT/1533/PILOT'.
+> Set tobt 1533 from ATC: 'REQTOBT/1533/ATC'.
+> Clear tobt and type: 'REQTOBT/NULL/NULL'.
+
+* REQASRT:
+> Set asrt 1533: 'REQASRT/1533'.
+> Clear asrt 'REQASRT/NULL.
+
+* EXCLUDED:
+> Set: 'EXCLUDED/1'.
+> Remove: 'EXCLUDED/0'
+
+* AOBT:
+> Set: 'AOBT/1642'.
+> Clear: 'AOBT/NULL'
+
+```
 
 In case of a new TOBT/TOT provided by a DPI, the system will:
 - In case the TOBT difference between the latest and the new is more than 10 minutes. It will completely recalculate allowing a worst CTOT.
