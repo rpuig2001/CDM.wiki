@@ -1,4 +1,4 @@
 # vIFF API Documentation
 
-API information:
-https://viff-system.network/api
+API Url: https://viff-system.network
+API Docs: https://viff-system.network/docs
