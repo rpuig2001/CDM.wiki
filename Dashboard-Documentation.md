@@ -32,12 +32,13 @@ We can delete the airport by pressing:
 
 
 To create restrictions, we can use the lower part of the dialog:
-<img width="905" height="295" alt="image" src="https://github.com/user-attachments/assets/0cd1e40a-b287-4b85-b8f1-8db3a80c9538" />
+<img width="899" height="220" alt="image" src="https://github.com/user-attachments/assets/230c4b0f-dd73-4c56-b932-98b537274bdb" />
 
 We can enter the following values:
 - Capacity: Rate to be used (per hour).
 - Reason: Reason to create a restriction.
 - Type: ARR for arrival rate or DEP for departure rate (Departure rate is only relevant to change the CDM rate if CDM Plugin in use).
+- Runway: Set runway to apply the departure rate (If applicable, empty is ALL runways). It will sync directy with CDM Plugin (Starting with 2.2.8.26)
 - Restriction ID: By default ICAO + day + 2 letters. Can be modified if required.
 - Start time: Start of the regulation (max 5h between start and end).
 - End time: End of the regulation (max 5h between start and end).
@@ -94,7 +95,7 @@ By selecting several Traffic Volumes, a new TV can be created:
 
 
 ## Scenarios
-<img width="1354" height="414" alt="image" src="https://github.com/user-attachments/assets/04a07c6d-4f54-41a2-b726-80aa7cc2cf73" />
+<img width="758" height="675" alt="image" src="https://github.com/user-attachments/assets/8cafec78-9d2c-4bbd-a063-43126c2bbab5" />
 
 An scenario requires the following values:
 
@@ -112,8 +113,7 @@ An scenario requires the following values:
    - Check the required Traffic Volumes to be used for the scenario with the left checkbox.
    - Set required Entries/Occupancy capacities values or disable them.
 - Airports:
-   - Check the required Airports to be used for the scenario with the left checkbox.
-   - Set required capacity value or disable them.
+   - Add scenarios with they required ICAO, Type, Runway (If applicable, empty is ALL) and capacity.
 
 When finished, Save the scenario by pressing:
 
