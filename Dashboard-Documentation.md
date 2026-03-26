@@ -15,7 +15,7 @@ Airports can be:
 
 Each airport has:
 
-<img width="931" height="512" alt="image" src="https://github.com/user-attachments/assets/a48bec3e-173e-49dd-b2dc-306861238436" />
+<img width="749" height="238" alt="image" src="https://github.com/user-attachments/assets/b3bdad38-08be-423f-a21d-ebda0bf83f72" />
 
 - ICAO: Non-editable field (Main key to identify the airport).
 - Base Rate: Default Arrival Rate (per hour).
@@ -62,10 +62,9 @@ Additional remarks:
 
 Create or edit a new TV:
 
-<img width="575" height="795" alt="image" src="https://github.com/user-attachments/assets/fa5d3a51-40ec-4f22-abb1-4e9474bdfa39" />
+<img width="563" height="764" alt="image" src="https://github.com/user-attachments/assets/01315868-d6f2-4c5b-919c-5b4643fdfeaf" />
 
 - ID: Identification of the Traffic Volume. Must be unique and starting with 2 letters of your FIR. Example LE-TEST
-- Booking Position: Unique position which will activate the TV when booked in the VATSIM booking system (NOT recommended while using Scenarios).
 - Notes: Additional Information for your own clarifications. Generally for explanation of what the TV covers or its activation.
 - Status: Status to be set (Active/Disabled/Invisible).
 - Entries: Default threshold of Entries per hour in the Traffic Volume.
