@@ -94,15 +94,15 @@ By selecting several Traffic Volumes, a new TV can be created:
 
 
 ## Scenarios
-<img width="758" height="675" alt="image" src="https://github.com/user-attachments/assets/8cafec78-9d2c-4bbd-a063-43126c2bbab5" />
+<img width="841" height="400" alt="image" src="https://github.com/user-attachments/assets/f12dd57b-f251-4b63-933f-1ce984845c62" />
 
 An scenario requires the following values:
 
-<img width="850" height="704" alt="image" src="https://github.com/user-attachments/assets/2cbb1b1d-a816-4811-9df1-1a28f02322b4" />
+<img width="767" height="687" alt="image" src="https://github.com/user-attachments/assets/3833f2d0-3536-4a4f-8e19-1bfb50d9f136" />
 
 - Scenario ID: Identification of the Scenario. Must be unique and starting with 2 letters of your FIR. Example LE-SCE1
-- Active: Yes or not Active after creation/edit.
 - Time Frames: Selection of days and time-frames for the activation of the scenario. Several periods can be created.
+(To create a simple non-recurrent interval, times can be set without the selection of days)
 - Positions (MUST): All the positions here MUST be booked to automatically activate the scenario based on the official VATSIM booking system.
 - Positions (ONE OR MORE): One or more positions here should be booked to automatically activate the scenario based on the official VATSIM booking system.
 - NO Positions (MUST NOT): All the positions here MUST NOT be booked to automatically activate the scenario based on the official VATSIM booking system.
