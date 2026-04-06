@@ -76,10 +76,10 @@ There are the following DPIs:
 
 Possible DPI values:
 ```
-* TOBT:
-> Set only TOBT: 'TOBT/1200' (Taxi time will be default 15 in that case, if not previously provided.)
-> Set TOBT and EXOT: 'TOBT/1100/11'.
-> Remove TOBT: 'TOBT/NULL'.
+* OBT:
+> Set only OBT: 'OBT/1200' (Taxi time will be default 15 in that case, if not previously provided.)
+> Set OBT and EXOT: 'TOBT/1100/11'.
+> Remove TOBT: 'OBT/NULL'.
 
 * TOT:
 > Set only TOT: 'TOT/1200' (Taxi time will be default 15 in that case, if not previously provided.)
