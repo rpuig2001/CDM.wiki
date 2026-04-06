@@ -1,7 +1,7 @@
 # Calculate restrictions
 ## Initial preperation
 First, the planes are ordered by connection time.
-For each plane the provided TOBT or EOBT (If TOBT not existing) will be used as starting TTOT (TOBT/EOBT + EXOT).
+For each plane the provided OBT or EOBT (If OBT not existing) will be used as starting TTOT (OBT/EOBT + EXOT).
 
 All calculations (Airspace Occupancy, Airspace Entries, Arrival airport and ECFMP) are triggered for each calculation. All calculations must be passed and aligned with the assigned a CTOT.
 
@@ -63,7 +63,7 @@ There are the following DPIs:
 - TOBT: Off Block Time (TOBT)
 - TOT: Take Off Time.
 - ATOT: Actual Take Off Time from a CDM System (Is not required, as system already sets AOBT automatically when flights are detected airborne).
-- DLA: Sends a DLA message with a new Off Blocks Time (As a difference from TOBT and TOT DPIs, it does not trigger a direct ETFMS calculation for a possible CTOT).
+- DLA: Sends a DLA message with a new Off Blocks Time (As a difference from OBT and TOT DPIs, it does not trigger a direct ETFMS calculation for a possible CTOT).
 - SUSP: Triggers FLS-CDM Suspension.
 - REA: Flight as Ready for Improvement.
 - SIR: Slot Improvement Request - Only for exceptional which require high priority.
