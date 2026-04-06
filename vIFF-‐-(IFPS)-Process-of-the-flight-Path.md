@@ -32,7 +32,7 @@ First checks to proceed with the calculation:
 ITEM15 is processed
 `EDDF ULKIG Y180 DIK UN857 GIMER UT300 BSN/N0448F370 UT300 PON UN872 ERIGA UN741 AZFIC DCT LOTEE/N0449F390 DCT AGADO DCT ASMAR DCT VERAM DCT TELMU DCT PECKY DCT LIDRO LPMA`
 
-0. We calculate based on the time EOBT + Taxi time or if existing TOBT, TOBT + Taxi time (Taxi time is 15 if not sent by the CDM - During later calculations it will be updated).
+0. We calculate based on the time EOBT + Taxi time or if existing OBT, OBT + Taxi time (Taxi time is 15 if not sent by the CDM - During later calculations it will be updated).
 1. Fetch the route based on waypoints and airways. Keeping speed and level changes.
 2. Create a point every minute. Starting at the constant Speed and level (`cruise_tas`, `altitude`). In case of a level/speed change the speed/level is changed accordinlgy to continue the creation of the following points.
 4. Use 20% speed reduction from the depAirport until the first waypoint (direct path) adding extra miles based on the configured [sidStarDistances.txt](https://github.com/rpuig2001/Capacity-Availability-Document-CDM/blob/main/sidStarDistances.txt), then 20% speed reduction from last waypoint until the airport (direct path) adding extra miles based on the configured [sidStarDistances.txt](https://github.com/rpuig2001/Capacity-Availability-Document-CDM/blob/main/sidStarDistances.txt)
