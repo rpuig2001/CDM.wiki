@@ -15,11 +15,13 @@ Airports can be:
 
 Each airport has:
 
-<img width="749" height="238" alt="image" src="https://github.com/user-attachments/assets/b3bdad38-08be-423f-a21d-ebda0bf83f72" />
+<img width="584" height="187" alt="image" src="https://github.com/user-attachments/assets/b92ed8ca-f1c0-4c15-899f-455272de4190" />
+
 
 - ICAO: Non-editable field (Main key to identify the airport).
 - Base Rate: Default Arrival Rate (per hour).
 - TAXITIME: Default Taxi Time used when no CDM System Active.
+- CDM airport: This enables or disables the CDM field in the pilot's VDGS Panel (CDM: TSAT and TOBT, non-CDM: EOBT).
 
 Additional remarks:
 - ICAO can have exception LE** to define a default taxiTime and/or arrival rate for all LE starting airports (If not defined by the complete ICAO code).
