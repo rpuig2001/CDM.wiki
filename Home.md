@@ -1,6 +1,6 @@
 Welcome to the vIFF wiki!
 
-![image](https://github.com/user-attachments/assets/859f9b4c-fc68-48e6-b530-e5364c247504)
+<img width="1899" height="760" alt="image" src="https://github.com/user-attachments/assets/b90ea70e-e4e4-496a-9ca4-b3bcc960fc66" />
 Screenshot: https://vats.im/atm-dashboard
 
 
