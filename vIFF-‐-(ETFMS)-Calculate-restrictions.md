@@ -1,6 +1,13 @@
 # Calculate restrictions
 ## Initial preperation
 First, the planes are ordered by connection time.
+Then the priority is assigned as below:
+1. EXCLUDED
+2. SWM - Slot Wanted Message (To Keep their Slot).
+2. EVENT
+3. SIR - Slot Improvement Request.
+4. NORMAL - All other planes.
+
 For each plane the provided OBT or EOBT (If OBT not existing) will be used as starting TTOT (OBT/EOBT + EXOT).
 
 All calculations (Airspace Occupancy, Airspace Entries, Arrival airport and ECFMP) are triggered for each calculation. All calculations must be passed and aligned with the assigned a CTOT.
@@ -128,20 +135,3 @@ Possible DPI values:
 > Set: 'AOBT/1642'.
 > Clear: 'AOBT/NULL'
 ```
-
-In case of a new TOBT/TOT provided by a DPI, the system will:
-- In case the TOBT difference between the latest and the new is more than 10 minutes. It will completely recalculate allowing a worst CTOT.
-- In case the TOBT difference between the latest and the new is less or equal than 10 minutes and a CTOT exists. It will extend the actual CTOT to the difference of TOBT and not allowing a worst CTOT.
-
-Example:
-1. TOBT:1500 CTOT:1530.
-2. DPI sent with new TOBT 1505.
-3. System here will recalculate if possible a CTOT improvement. If not, CTOT 1535 will be used (Due to TOBT difference <= 10min).
-4. If pilot is ready. Set REA status ASAP to avoid losing the CTOT during one of the next automatic calculations.
-
-***
-
-
-1. TOBT:1500 CTOT:1530.
-2. DPI sent with new TOBT 1515.
-3. System here will recalculate for a different CTOT based on the TOBT. It can improve or be worst (Due to TOBT difference > 10min).
