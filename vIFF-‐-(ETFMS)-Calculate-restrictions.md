@@ -85,7 +85,7 @@ Possible DPI values:
 ```
 * OBT:
 > Set only OBT: 'OBT/1200' (Taxi time will be default 15 in that case, if not previously provided.)
-> Set OBT and EXOT: 'TOBT/1100/11'.
+> Set OBT and EXOT: 'OBT/1100/11'.
 > Remove TOBT: 'OBT/NULL'.
 
 * TOT:
