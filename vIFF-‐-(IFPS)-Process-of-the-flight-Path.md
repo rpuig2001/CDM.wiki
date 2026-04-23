@@ -309,10 +309,19 @@ If the flight was latest detected as airborne, The Flight Plan will be removed f
 ## cdmSts Values
 * REA: Ready for improvement. With this Status, an Allocated CTOT can never be worst.
 * FLS-***: Flight is suspended, all possible codes in "ATFCM Status" section.
-* COMPLY: Flight was detected airborne between CTOT +/- 15 minutes. In case of non-CTOT, then TOBT/EOBT + EXOT is used as a TOT.
+* COMPLY: Check "compilance check" section
 * AIRB: Flight was processed when was already airborne (Meaning that the pilot connected when airborne).
 
 (Check /ifps/setCdmSts for more information about input values by API endpoint)
+
+## Departure compilance check
+- Flight departed with FLS status (except FLS-NRA or FLS-CDM), consider as NOT-COMPLY
+- Departed within window (OBT+EXOT/CTOT -10 to +15), consider as COMPLY.
+
+(For the following cases, a CTOT evaluation/predictionis triggered to check if would need a CTOT based on ATOT)
+- Departed Outside Window (OBT+EXOT/CTOT -10 to +15) but evaluated CTOT within window (ATOT between -10 to +15 of evaluated CTOT), consider as COMPLY.
+- Departed Outside Window (OBT+EXOT/CTOT -10 to +15) but no new CTOT, consider as COMPLY.
+- Departed Outside Window (OBT+EXOT/CTOT -10 to +15) and evaluated CTOT not within window (ATOT not between -10 to +15 of evaluated CTOT), consider as not comply
 
 ## ATFCM Status
 * FLS-NRA: Flight Suspended due to Not Reported As Airborne.
