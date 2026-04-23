@@ -309,12 +309,12 @@ If the flight was latest detected as airborne, The Flight Plan will be removed f
 ## cdmSts Values
 * REA: Ready for improvement. With this Status, an Allocated CTOT can never be worst.
 * FLS-***: Flight is suspended, all possible codes in "ATFCM Status" section.
-* COMPLY: Check "compilance check" section
+* COMPLY: Check [Departure Compilance Checks](https://github.com/rpuig2001/CDM/wiki/vIFF-%E2%80%90-(IFPS)-Process-of-the-flight-Path#departure-compilance-check)
 * AIRB: Flight was processed when was already airborne (Meaning that the pilot connected when airborne).
 
 (Check /ifps/setCdmSts for more information about input values by API endpoint)
 
-## Departure compilance check
+## Departure Compilance Checks
 - Flight departed with FLS status (except FLS-NRA or FLS-CDM), consider as NOT-COMPLY
 - Departed within window (OBT+EXOT/CTOT -10 to +15), consider as COMPLY.
 
