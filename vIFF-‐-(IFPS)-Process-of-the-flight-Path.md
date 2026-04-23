@@ -298,6 +298,12 @@ isInvalid flag will be set to true.
 If a Mandatory route ECFMP restriction applies to the flight. The flight must have a compilant route. If it does not, the flight will automatically be suspended "FLS".
 isInvalid flag will be set to true.
 
+* Prohibit - Level Capping:
+If a Prohibit regulation is in place with a Level Above, Below or At (with the possibility of additionally set a waypoint for the applicable regulaion), the system will:
+- PROHIBIT LEVEL ABOVE -> If RFL > Level specified, RFL will be ammended the regulated FL.
+- PROHIBIT LEVEL BELOW -> If RFL < Level specified, RFL will be ammended the regulated FL.
+- PROHIBIT LEVEL AT -> If RFL == Level specified, RFL will be ammended to the regulated FL -10. If more than one applies it will keep going down until a possible level is found.
+
 ## When?
 Automatic complete processings run every 2 minutes.
 
