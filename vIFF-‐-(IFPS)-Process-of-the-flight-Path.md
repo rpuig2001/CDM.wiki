@@ -334,6 +334,7 @@ If the flight was latest detected as airborne, The Flight Plan will be removed f
 * FLS-CDM: Flight Suspended Triggered by CDM.
 * FLS-MR: Glight Suspended due to Mandatory Route.
 * FLS-GS: Flight Suspended due to Ground Stop.
+* FLS-P: Flight Suspended due to Prohibit rule. For example, a prohibited included waypoint in the route.
 * DES: Flight is De-Suspended
 * SAM: Slot (CTOT) Allocated - Slot Allocation Message.
 * SRM: Slot (CTOT) updated - Slot Revision Message.
