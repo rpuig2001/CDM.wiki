@@ -15,7 +15,7 @@ Airports can be:
 
 Each airport has:
 
-<img width="904" height="215" alt="image" src="<img width="844" height="253" alt="image" src="https://github.com/user-attachments/assets/39979cf8-9f74-44ed-a8e3-f9949cec1b9d" />
+<img width="844" height="253" alt="image" src="https://github.com/user-attachments/assets/39979cf8-9f74-44ed-a8e3-f9949cec1b9d" />
 
 
 - ICAO: Non-editable field (Main key to identify the airport).
