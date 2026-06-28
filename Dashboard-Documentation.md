@@ -15,7 +15,7 @@ Airports can be:
 
 Each airport has:
 
-<img width="904" height="215" alt="image" src="https://github.com/user-attachments/assets/0e828f2b-9c47-49f2-9615-03a737c07daf" />
+<img width="904" height="215" alt="image" src="<img width="844" height="253" alt="image" src="https://github.com/user-attachments/assets/39979cf8-9f74-44ed-a8e3-f9949cec1b9d" />
 
 
 - ICAO: Non-editable field (Main key to identify the airport).
@@ -23,6 +23,7 @@ Each airport has:
 - TAXITIME: Default Taxi Time used when no CDM System Active.
 - CDM airport: This enables or disables the CDM field in the pilot's VDGS Panel (CDM: TSAT and TOBT, non-CDM: EOBT).
 - Report ready at TOBT: This enabled a new handling in the VDGS Panel which advises pilots to report ready for start-up earlier than TOBT+5 and thereafter TSAT is used as a reference.
+- When ASRT set, disable VDGS updates: Edit TOBT and relevant actions to modify TOBT are disabled in the VDGS panel after ASRT being set for the airports with this checkbox checked.
 - Progressive Regulate: By enabling this functionallity, ETFMS system will start regulating at 80% of the maximum capacity at the destination airport. This will create a progressive delay for the affetcted flights.
 
 Additional remarks:
