@@ -15,10 +15,11 @@ Airports can be:
 
 Each airport has:
 
-<img width="844" height="253" alt="image" src="https://github.com/user-attachments/assets/39979cf8-9f74-44ed-a8e3-f9949cec1b9d" />
+<img width="897" height="332" alt="image" src="https://github.com/user-attachments/assets/5135a777-8bce-4206-8ae1-f65f5394ce8d" />
 
 
 - ICAO: Non-editable field (Main key to identify the airport).
+- Procedure configuration: selection of which configuration to be used (based on CAD config). Note: If designator is selected, the system will only look for the procedures for the specified runway (This means, that requires to setup correctly the procedures.txt).
 - Base Rate: Default Arrival Rate (per hour).
 - TAXITIME: Default Taxi Time used when no CDM System Active.
 - CDM airport: This enables or disables the CDM field in the pilot's VDGS Panel (CDM: TSAT and TOBT, non-CDM: EOBT).
