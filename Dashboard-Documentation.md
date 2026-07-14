@@ -27,11 +27,11 @@ Each airport has:
 - Report ready at TOBT: This enabled a new handling in the VDGS Panel which advises pilots to report ready for start-up earlier than TOBT+5 and thereafter TSAT is used as a reference.
 - When ASRT set, disable VDGS updates: Edit TOBT and relevant actions to modify TOBT are disabled in the VDGS panel after ASRT being set for the airports with this checkbox checked.
 - Progressive Regulate: By enabling this functionallity, ETFMS system will start regulating at 80% of the maximum capacity at the destination airport. This will create a progressive delay for the affetcted flights.
-- Use ATIS Config: Enables/Disables to be used the ATIS config (Additionally "Selected config" must be set to "ALL" to use the ATIS provided config).
+- Use ATIS Config: Enables/Disables to be used the ATIS config.
 
 
 - Selected Config: Selection of which configuration to be used (based on CAD config). Note: If designator is selected, the system will only look for the procedures for the specified runway (This means, that requires to setup correctly the procedures.txt).
-- Latest ATIS Config: Displays latest provided VIFF config from ATIS (to be used, Selected config must be set as "ALL").
+- Latest ATIS Config: Displays latest provided VIFF config from ATIS (to be used, "Use ATIS config" must be enabled).
 
 Additional remarks:
 - ICAO can have exception LE** to define a default taxiTime and/or arrival rate for all LE starting airports (If not defined by the complete ICAO code).
