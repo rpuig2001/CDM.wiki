@@ -15,7 +15,7 @@ Airports can be:
 
 Each airport has:
 
-<img width="898" height="600" alt="image" src="https://github.com/user-attachments/assets/fb84ed5c-ccd6-4c50-b127-dd84fdf17bd4" />
+<img width="897" height="603" alt="image" src="https://github.com/user-attachments/assets/9c222cbd-0ad6-42ec-bb7e-116aa5d28127" />
 
 
 - ICAO: Non-editable field (Main key to identify the airport).
@@ -28,6 +28,7 @@ Each airport has:
 - When ASRT set, disable VDGS updates: Edit TOBT and relevant actions to modify TOBT are disabled in the VDGS panel after ASRT being set for the airports with this checkbox checked.
 - Progressive Regulate: By enabling this functionallity, ETFMS system will start regulating at 80% of the maximum capacity at the destination airport. This will create a progressive delay for the affetcted flights.
 - Use ATIS Config: Enables/Disables to be used the ATIS config.
+- Keep latest ATIS Config: Maintain latest known configuration from ATIS after the ATIS/ATC is disconnected.
 
 
 - Selected Config: Selection of which configuration to be used (based on CAD config). Note: If designator is selected, the system will only look for the procedures for the specified runway (This means, that requires to setup correctly the procedures.txt).
