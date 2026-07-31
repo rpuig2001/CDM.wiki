@@ -304,7 +304,7 @@ If a Prohibit regulation is in place with a Level Above, Below or At (with the p
 - PROHIBIT LEVEL BELOW -> If RFL < Level specified, RFL will be ammended the regulated FL.
 - PROHIBIT LEVEL AT -> If RFL == Level specified, RFL will be ammended to the regulated FL -10. If more than one applies it will keep going down until a possible level is found.
 
-Note: Affected FIR field is not used! However, to use for example all UK airports, "EG**" should be set as departure airport to not impact all the network.
+Note: Affected FIR field is not used! However, to use for example all UK airports, "EG**" should be set as departure airport to not impact all the network (If only affecting specific airports, the affect ICAO airports should be set).
 
 ## When?
 Automatic complete processings run every 2 minutes.
