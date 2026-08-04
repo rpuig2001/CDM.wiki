@@ -75,11 +75,12 @@ Additional remarks:
 
 Create or edit a new TV:
 
-<img width="563" height="764" alt="image" src="https://github.com/user-attachments/assets/01315868-d6f2-4c5b-919c-5b4643fdfeaf" />
+<img width="765" height="1094" alt="image" src="https://github.com/user-attachments/assets/a0f3d1fe-c60d-409b-a543-c94c4d559d81" />
 
 - ID: Identification of the Traffic Volume. Must be unique and starting with 2 letters of your FIR. Example LE-TEST
 - Notes: Additional Information for your own clarifications. Generally for explanation of what the TV covers or its activation.
 - Status: Status to be set (Active/Disabled/Invisible).
+- Progressive Regulate: By enabling this functionallity, ETFMS system will start regulating at 80% of the maximum capacity at the selected Traffic Volume. This will create a progressive delay for the affetcted flights.
 - Entries: Default threshold of Entries per hour in the Traffic Volume.
 - Occupancy: Default threshold of Flights at the same time in the Traffic Volume.
 - Departure Airports:
