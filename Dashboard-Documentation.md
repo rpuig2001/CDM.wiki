@@ -15,7 +15,7 @@ Airports can be:
 
 Each airport has:
 
-<img width="897" height="603" alt="image" src="https://github.com/user-attachments/assets/9c222cbd-0ad6-42ec-bb7e-116aa5d28127" />
+<img width="846" height="607" alt="image" src="https://github.com/user-attachments/assets/93fc1f4f-a579-4231-9baf-5dc597f4afc6" />
 
 
 - ICAO: Non-editable field (Main key to identify the airport).
@@ -27,6 +27,7 @@ Each airport has:
 - Report ready at TOBT: This enabled a new handling in the VDGS Panel which advises pilots to report ready for start-up earlier than TOBT+5 and thereafter TSAT is used as a reference.
 - When ASRT set, disable VDGS updates: Edit TOBT and relevant actions to modify TOBT are disabled in the VDGS panel after ASRT being set for the airports with this checkbox checked.
 - Progressive Regulate: By enabling this functionallity, ETFMS system will start regulating at 80% of the maximum capacity at the destination airport. This will create a progressive delay for the affetcted flights.
+- Regulate Threshold: Percentage to define when the airport should start to regulate. It will be regulating with a delay 0 CTOT until the maximum capacity is exceed (Or in case "Progressive Regulate" is enabled, at 80% will start to delay) - Default is 100% (not regulating until 100%).
 - Use ATIS Config: Enables/Disables to be used the ATIS config.
 - Keep latest ATIS Config: Maintain latest known configuration from ATIS after the ATIS/ATC is disconnected.
 
@@ -75,12 +76,13 @@ Additional remarks:
 
 Create or edit a new TV:
 
-<img width="765" height="1094" alt="image" src="https://github.com/user-attachments/assets/a0f3d1fe-c60d-409b-a543-c94c4d559d81" />
+<img width="575" height="781" alt="image" src="https://github.com/user-attachments/assets/6f04653f-50c7-49a6-bb81-b83c4c0879a7" />
 
 - ID: Identification of the Traffic Volume. Must be unique and starting with 2 letters of your FIR. Example LE-TEST
 - Notes: Additional Information for your own clarifications. Generally for explanation of what the TV covers or its activation.
 - Status: Status to be set (Active/Disabled/Invisible).
 - Progressive Regulate: By enabling this functionallity, ETFMS system will start regulating at 80% of the maximum capacity at the selected Traffic Volume. This will create a progressive delay for the affetcted flights.
+- Regulate Threshold: Percentage to define when the Traffic Volume should start to regulate. It will be regulating with a delay 0 CTOT until the maximum capacity is exceed (Or in case "Progressive Regulate" is enabled, at 80% will start to delay) - Default is 100% (not regulating until 100%).
 - Entries: Default threshold of Entries per hour in the Traffic Volume.
 - Occupancy: Default threshold of Flights at the same time in the Traffic Volume.
 - Departure Airports:
