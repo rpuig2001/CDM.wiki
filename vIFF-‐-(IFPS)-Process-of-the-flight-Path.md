@@ -280,6 +280,32 @@ In case the path could not be correctly calculated for any internal issue, then 
 ## Re-process
 In case, the pilot updates the flightplan with **new route**, **new depAirport** or **new arrAirport**, the processing will be re-calculated.
 
+## ATIS Runway usage
+In the Dashboard/Data Maintenance/Airports, it is posdible to define the runway to be used. Check https://github.com/rpuig2001/CDM/wiki/Dashboard-Documentation#airports for the relevant configurations usage.
+
+vIFF reads the ATIS information and parses the data from the corresponding runway usage and/or configurations:
+
+**Example1**
+
+ATIS saying RWY 07C 18
+
+CONFIGs 07 and 25
+```
+EDDF:SID::STAR:KERA%A/25,DEBH%B/25,SPES%B/25,EMPA%B/25,IMCO%A/25,RASV%A/25,ROLI%A/25,DIXA%A/25,KERA%D/07,DEBH%C/07,SPES%C/07,EMPA%C/07,IMCO%D/07,RASV%D/07,ROLI%D/07,DIXA%D/07
+```
+-> CONFIG 07 will be used (First found, first used)
+
+**Example2**
+
+ATIS saying RWY 30
+
+CONFIGs WEST and EAST
+```
+OMDW:SID:J/EAST,L/WEST,N/EAST,P/WEST:STAR:Y/EAST,Z/WEST
+```
+-> CONFIG WEST will be used (as L, P and Z SIDs are defined for rwy 30, it automatically uses WEST)
+
+
 ## ECFMP Event flights:
 If an event with a VATCAN code is created in ECFMP, it will be checked which flights are applicable in the provided list (for the VATCAN code).
 Event flights:
