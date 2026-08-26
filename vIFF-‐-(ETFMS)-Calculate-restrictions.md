@@ -65,6 +65,22 @@ Notes:
 ## When?
 Automatic complete calculations run every minute or when triggered for an specific plane by a local ACDM.
 
+## Additional regulate options
+For both airports and Traffic Volumes, the following configurations are available:
+
+**Progressive Regulate:**
+By enabling this functionallity, ETFMS system will start regulating at 80% of the maximum capacity at the destination airport or the Traffic Volume (Entries). This will create a progressive delay for the affetcted flights.
+Each minute delayed adds 3% capacity: 
+   - Minute 1: Release 3% → 83% capacity allowed
+   - Minute 2: Release 3% → 86% capacity allowed
+   - Minute 3: Release 3% → 89% capacity allowed
+   - And so on... until 100%
+
+**Regulate Threshold:**
+Percentage to define when the airport should start to regulate. It will be regulating with a delay 0 CTOT until the maximum capacity is exceed (Or in case "Progressive Regulate" is enabled, at 80% will start to delay) - Default is 100% (not regulating until 100%).
+
+More information on how to activate this options: https://github.com/rpuig2001/CDM/wiki/Dashboard-Documentation#data-maintenance
+
 ## DPIs
 There are the following DPIs:
 - TOBT: Off Block Time (TOBT)
