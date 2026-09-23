@@ -108,6 +108,39 @@ When finished, press the lower button to Save:
 By selecting several Traffic Volumes, a new TV can be created:
 <img width="1365" height="598" alt="image" src="https://github.com/user-attachments/assets/9b4353a0-2a7d-4189-94c5-377201e5281b" />
 
+Additionally, it is possible to import a json with the Traffic Volumes as below. Please Remove already created Traffic Volumes before importing.
+`
+[
+  {
+    "id": "LE-TEST1",
+    "volumes": "LECBFIR1,LECBFIR2",
+    "entries": 20,
+    "occupancy": 15,
+    "notes": "Example imported volume",
+    "dep": "",
+    "arr": "LEMD,LEBL",
+    "noDep": "NONE",
+    "noArr": "NONE",
+    "status": 1,
+    "progressiveRegulate": false,
+    "percentageStartRegulating": 100
+  },
+  {
+    "id": "LE-TEST2",
+    "volumes": "LECBFIR3",
+    "entries": 999,
+    "occupancy": 30,
+    "notes": "",
+    "dep": "NONE",
+    "arr": "ALL",
+    "noDep": "LEMD",
+    "noArr": "NONE",
+    "status": 0,
+    "progressiveRegulate": true,
+    "percentageStartRegulating": 80
+  }
+]
+` 
 
 ## Scenarios
 <img width="841" height="400" alt="image" src="https://github.com/user-attachments/assets/f12dd57b-f251-4b63-933f-1ce984845c62" />
