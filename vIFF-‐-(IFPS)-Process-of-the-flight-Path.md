@@ -337,7 +337,7 @@ Automatic complete processings run every 2 minutes.
 
 ## Flight Plan Disconnection/Removal from the vIFF system
 The removal of the flightplan from the system will depend on the latest status of the flight.
-If the flight was latest detected as landed, it will be removed 3h after disconnection.
+If the flight was latest detected as landed, it will be removed 10min after disconnection.
 If the flight was latest detected as airborne, The Flight Plan will be removed from the system after 15 min of disconnection.
 
 ## cdmSts Values
