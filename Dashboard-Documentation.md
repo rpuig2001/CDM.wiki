@@ -171,11 +171,17 @@ When finished, Save the scenario by pressing:
 <img width="1144" height="883" alt="image" src="https://github.com/user-attachments/assets/dd45c397-d6c5-4819-9b28-ce37bdf337bb" />
 Types:
 - Named WPT: Waypoint to be at the specified level.
+
 - Between: If the flight contains the defined "WPTbefore" and defined "WPTafter". Between the defined wpt as coordinates will be added to the profile will have the specified level.
+
 - After coord: If the flight contains the defined "WPTafter", the defined wpt as coordinates will be added to the profile BEFORE the "WPTafter" with have the specified level.
+
 - Before coord: If the flight contains the defined "WPTbefore", the defined wpt as coordinates will be added to the profile AFTER the "WPTbefore" with have the specified level.
+
 - Offset after: If the flight contains the defined waypoint, a new wpt will be added to the profile <specified NM> AFTER the wpt with the specified level.
+
 - Offset before: If the flight contains the defined waypoint, a new wpt will be added to the profile <specified NM> BEFORE the wpt with the specified level.
+
 
 Additionally, it is possible to import a json with the PTRs as below. Please Remove PTRs that would be duplicated before importing.
 ```
