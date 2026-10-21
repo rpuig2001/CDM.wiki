@@ -188,7 +188,7 @@ Additionally, it is possible to import a json with the PTRs as below. Please Rem
 {
   "ptrs": [
     {
-      "id": "PTR-EXAMPLE",
+      "id": "PTR<dateAndTimeWhenImporting><random increasing numbers>", //Example: PTR2026102113520001,PTR2026102113520002,PTR2026102113520003, etc.
       "regions": "ED,LO",
       "departure": "EDDF,EDDM",
       "destination": "*",
