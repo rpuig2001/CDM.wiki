@@ -14,7 +14,7 @@ Answers for developers building radar displays, flight strips, pilot EFBs and ai
 Use `GET /ifps/callsign?callsign=DLH123`.
 
 ```http
-GET /ifps/callsign?callsign=DLH123 HTTP/1.1
+GET /ifps/callsign?callsign=DLH123
 Host: api.viffsys.com
 ```
 
