@@ -197,7 +197,7 @@ Use the [ECFMP calculation reference](https://github.com/rpuig2001/CDM/wiki/vIFF
 
 ## How can I monitor the health of vIFF?
 
-Query GET /healthz (or /health). No API key is required.
+Query GET /health. No API key is required.
 
 HTTP 200: the API responds and successfully retrieves the current timestamp from MongoDB.
 HTTP 503: the database check failed, returned an invalid response, or exceeded three seconds.
