@@ -203,5 +203,3 @@ HTTP 200: the API responds and successfully retrieves the current timestamp from
 HTTP 503: the database check failed, returned an invalid response, or exceeded three seconds.
 No response or connection error: the service may be unreachable.
 For more detail, query GET /health/stats. It includes current issues, check success rates, response latency, and recent incidents with recovery times. Background checks run every 30 seconds.
-
-We recommend an external uptime monitor polling /healthz every 30–60 seconds. Built-in history resets when the instance restarts and covers API/database checks, not every background task or upstream service.
