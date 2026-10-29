@@ -194,3 +194,14 @@ Do not infer the cause solely from the departure airport: a flight can be affect
 **ECFMP gives you the measures; vIFF gives you their supported flight-specific effects.** vIFF processes flight plans, applies supported capacity measures and route restrictions, and returns CTOTs, status and applicable regulations for a flight.
 
 Use the [ECFMP calculation reference](https://github.com/rpuig2001/CDM/wiki/vIFF-%E2%80%90-(ETFMS)-Calculate-restrictions#ecfmp-calculations) and [route-restriction reference](https://github.com/rpuig2001/CDM/wiki/vIFF-%E2%80%90-(IFPS)-Process-of-the-flight-Path#ecfmp-restrictions) to distinguish those cases.
+
+## How can I monitor the health of vIFF?
+
+Query GET /healthz (or /health). No API key is required.
+
+HTTP 200: the API responds and successfully retrieves the current timestamp from MongoDB.
+HTTP 503: the database check failed, returned an invalid response, or exceeded three seconds.
+No response or connection error: the service may be unreachable.
+For more detail, query GET /health/stats. It includes current issues, check success rates, response latency, and recent incidents with recovery times. Background checks run every 30 seconds.
+
+We recommend an external uptime monitor polling /healthz every 30–60 seconds. Built-in history resets when the instance restarts and covers API/database checks, not every background task or upstream service.
