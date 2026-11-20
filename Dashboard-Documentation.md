@@ -1,21 +1,10 @@
 # Data Maintenance
 ## Airports
-<img width="1211" height="682" alt="image" src="https://github.com/user-attachments/assets/024a5dfe-aeee-42d9-8afc-243952e99afb" />
-
-Airports can be:
-
-- Added:
-<img width="131" height="54" alt="image" src="https://github.com/user-attachments/assets/0fc30379-d05a-4911-a00f-7309b893ad64" />
-
-- Modified:
-<img width="84" height="38" alt="image" src="https://github.com/user-attachments/assets/566cea8b-1173-4d05-9146-c80f6c44bc90" />
-
-- Deleted:
-<img width="68" height="38" alt="image" src="https://github.com/user-attachments/assets/71aebb40-fe4a-4e64-868e-153b9d3b94b8" />
+<img width="1569" height="878" alt="image" src="https://github.com/user-attachments/assets/a89e31a0-866d-453a-b261-2335c9fcde53" />
 
 Each airport has:
 
-<img width="846" height="607" alt="image" src="https://github.com/user-attachments/assets/93fc1f4f-a579-4231-9baf-5dc597f4afc6" />
+<img width="871" height="685" alt="image" src="https://github.com/user-attachments/assets/95b66acc-cc3e-448f-b49b-90a6957d1045" />
 
 
 - ICAO: Non-editable field (Main key to identify the airport).
@@ -30,6 +19,8 @@ Each airport has:
 - Regulate Threshold: Percentage to define when the airport should start to regulate. It will be regulating with a delay 0 CTOT until the maximum capacity is exceed (Or in case "Progressive Regulate" is enabled, at 80% will start to delay) - Default is 100% (not regulating until 100%).
 - Use ATIS Config: Enables/Disables to be used the ATIS config.
 - Keep latest ATIS Config: Maintain latest known configuration from ATIS after the ATIS/ATC is disconnected.
+- Ignore SID altitude restrictions: Removes altitude restrictions from the SID when processing flights PTR can still be assigned.
+- Ignore STAR altitude restrictions: Removes altitude restrictions from the STAR when processing flights PTR can still be assigned.
 
 
 - Selected Config: Selection of which configuration to be used (based on CAD config). Note: If designator is selected, the system will only look for the procedures for the specified runway (This means, that requires to setup correctly the procedures.txt).
@@ -38,15 +29,8 @@ Each airport has:
 Additional remarks:
 - ICAO can have exception LE** to define a default taxiTime and/or arrival rate for all LE starting airports (If not defined by the complete ICAO code).
 
-After each modification, we should:
-<img width="106" height="43" alt="image" src="https://github.com/user-attachments/assets/1e0dcc8d-d7c3-48bb-87e8-48f1e654c190" />
-
-We can delete the airport by pressing:
-<img width="69" height="38" alt="image" src="https://github.com/user-attachments/assets/9c7867f5-c53b-4f16-87a1-5bde8c8c9dcc" />
-
-
 To create restrictions, we can use the lower part of the dialog:
-<img width="899" height="220" alt="image" src="https://github.com/user-attachments/assets/230c4b0f-dd73-4c56-b932-98b537274bdb" />
+<img width="879" height="359" alt="image" src="https://github.com/user-attachments/assets/f62c4420-0786-4b31-ba4a-8708cb80fc5d" />
 
 We can enter the following values:
 - Capacity: Rate to be used (per hour).
@@ -54,16 +38,12 @@ We can enter the following values:
 - Type: ARR for arrival rate or DEP for departure rate (Departure rate is only relevant to change the CDM rate if CDM Plugin in use).
 - Runway: Set runway to apply the departure rate (If applicable, empty is ALL runways). It will sync directy with CDM Plugin (Starting with 2.2.8.26)
 - Restriction ID: By default ICAO + day + 2 letters. Can be modified if required.
-- Start time: Start of the regulation (max 5h between start and end).
-- End time: End of the regulation (max 5h between start and end).
-- Delete after 24h: The restriction will be automatically removed after 24h of creation. In not checked, needs to be manually removed after application.
-
-When finished, press:
-
-<img width="122" height="44" alt="image" src="https://github.com/user-attachments/assets/50616756-e7cb-41e8-acff-29307ef9d0a2" />
+- Start time: Start date/time of the regulation.
+- End time: End date/time of the regulation.
+- Delete after 20h: The restriction will be automatically removed after 20h of creation. In not checked, needs to be manually removed after application.
 
 ## Traffic Volumes
-<img width="1074" height="501" alt="image" src="https://github.com/user-attachments/assets/75ce0648-0a67-4539-8874-2b69fa866a45" />
+<img width="1585" height="568" alt="image" src="https://github.com/user-attachments/assets/42f06a60-30ca-4b4b-b587-49b3a6f43930" />
 
 Traffic Volumes are seperated by:
 - Activated: Traffic Volume is Activated and regulating.
@@ -76,7 +56,7 @@ Additional remarks:
 
 Create or edit a new TV:
 
-<img width="575" height="781" alt="image" src="https://github.com/user-attachments/assets/6f04653f-50c7-49a6-bb81-b83c4c0879a7" />
+<img width="942" height="1086" alt="image" src="https://github.com/user-attachments/assets/f96b1d51-1866-49f0-b551-cd3d30205588" />
 
 - ID: Identification of the Traffic Volume. Must be unique and starting with 2 letters of your FIR. Example LE-TEST
 - Notes: Additional Information for your own clarifications. Generally for explanation of what the TV covers or its activation.
@@ -88,25 +68,21 @@ Create or edit a new TV:
 - Departure Airports:
    - ALL: Flights departing from any airport and crossing this Traffic Volume will be included in this TV.
    - NONE: Same as "not-applicable".
-   - Airports: Select specific airports where planes can depart to be included.
+   - Airports: Select specific airports where planes can depart to be included. It is possible to specify one or more "via" waypoints for that airport. Leave it empty to apply for all waypoints.
 - Arrival Airports:
    - ALL: Flights arriving to any airport and crossing this Traffic Volume will be included in this TV.
    - NONE: Same as "not-applicable".
-   - Airports: Select specific airports where planes can arrive to be included.
+   - Airports: Select specific airports where planes can arrive to be included. It is possible to specify one or more "via" waypoints for that airport. Leave it empty to apply for all waypoints.
 - No Departure airports:
    - NOT APPLICABLE: Filter is not applicable.
-   - Airports: Select specific airports where planes can NOT depart to be included.
+   - Airports: Select specific airports where planes can NOT depart to be included. It is possible to specify one or more "via" waypoints for that airport. Leave it empty to apply for all waypoints.
 - No Arrival airports:
    - NOT APPLICABLE: Filter is not applicable.
-   - Airports: Select specific airports where planes can NOT arrive to be included.
+   - Airports: Select specific airports where planes can NOT arrive to be included. It is possible to specify one or more "via" waypoints for that airport. Leave it empty to apply for all waypoints.
 - Airblocks: Selected Airblocks that compose the Traffic Volume (Can be seen in the right side map for further reference).
 
-When finished, press the lower button to Save:
-
-<img width="91" height="63" alt="image" src="https://github.com/user-attachments/assets/5a28616f-f9cb-46dd-8aa4-aea36f886539" />
-
-By selecting several Traffic Volumes, a new TV can be created:
-<img width="1365" height="598" alt="image" src="https://github.com/user-attachments/assets/9b4353a0-2a7d-4189-94c5-377201e5281b" />
+By selecting several Traffic Volumes, several option become available:
+<img width="1438" height="453" alt="image" src="https://github.com/user-attachments/assets/d8c0a324-2d63-433d-816a-5dfb320634d2" />
 
 Additionally, it is possible to import a json with the Traffic Volumes as below. Please Remove already created Traffic Volumes before importing.
 ```
@@ -143,15 +119,16 @@ Additionally, it is possible to import a json with the Traffic Volumes as below.
 ```
 
 ## Scenarios
-<img width="841" height="400" alt="image" src="https://github.com/user-attachments/assets/f12dd57b-f251-4b63-933f-1ce984845c62" />
+<img width="1426" height="397" alt="image" src="https://github.com/user-attachments/assets/d6b4844e-6add-4269-b4cd-5afa696dd7e1" />
 
 An scenario requires the following values:
 
-<img width="767" height="687" alt="image" src="https://github.com/user-attachments/assets/3833f2d0-3536-4a4f-8e19-1bfb50d9f136" />
+<img width="807" height="855" alt="image" src="https://github.com/user-attachments/assets/95d2593e-f0ad-45ad-872b-0364b7e73b0c" />
 
 - Scenario ID: Identification of the Scenario. Must be unique and starting with 2 letters of your FIR. Example LE-SCE1
 - Time Frames: Selection of days and time-frames for the activation of the scenario. Several periods can be created.
 (To create a simple non-recurrent interval, times can be set without the selection of days)
+- Booking end buffer: When booked via booking, the activation time of the Scenario will automatically be extended to the amount of specified minutes.
 - Positions (MUST): All the positions here MUST be booked to automatically activate the scenario based on the official VATSIM booking system.
 - Positions (ONE OR MORE): One or more positions here should be booked to automatically activate the scenario based on the official VATSIM booking system.
 - NO Positions (MUST NOT): All the positions here MUST NOT be booked to automatically activate the scenario based on the official VATSIM booking system.
@@ -163,9 +140,10 @@ An scenario requires the following values:
 - Airports:
    - Add scenarios with they required ICAO, Type, Runway (If applicable, empty is ALL) and capacity.
 
-When finished, Save the scenario by pressing:
+An scenario can be tried to check what will happen within the network if it is activated:
+<img width="25" height="23" alt="image" src="https://github.com/user-attachments/assets/2c129750-0927-40d7-b0c0-ab0f6bdde057" />
+<img width="1222" height="924" alt="image" src="https://github.com/user-attachments/assets/320b4a16-417d-461c-8a97-0b17d856209d" />
 
-<img width="125" height="43" alt="image" src="https://github.com/user-attachments/assets/c0ec019d-9c98-435f-b9ad-6cdff2f4d5cc" />
 
 ## PTRs
 <img width="1144" height="883" alt="image" src="https://github.com/user-attachments/assets/dd45c397-d6c5-4819-9b28-ce37bdf337bb" />
