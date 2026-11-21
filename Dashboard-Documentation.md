@@ -79,7 +79,7 @@ Create or edit a new TV:
 - No Arrival airports:
    - NOT APPLICABLE: Filter is not applicable.
    - Airports: Select specific airports where planes can NOT arrive to be included. It is possible to specify one or more "via" waypoints for that airport. Leave it empty to apply for all waypoints.
-- Airblocks: Selected Airblocks that compose the Traffic Volume (Can be seen in the right side map for further reference).
+- Airblocks: Selected Airblocks that compose the Traffic Volume (Can be seen in the right side map for further reference) - It is possible to select maintained CAD and/or VatGlasses airblocks.
 
 By selecting several Traffic Volumes, several option become available:
 <img width="1438" height="453" alt="image" src="https://github.com/user-attachments/assets/d8c0a324-2d63-433d-816a-5dfb320634d2" />
