@@ -150,4 +150,9 @@ Possible DPI values:
 * AOBT:
 > Set: 'AOBT/1642'.
 > Clear: 'AOBT/NULL'
+
+* REQUEST:
+> Set: 'REQUEST/requestValue'.
+> Clear: 'REQUEST/'
+> Possible values: 'STUP' (Request Start-up), CLR-123.456 (Start-up approved and next frequency), PUSH (Request Pushback), TAXI (Request Taxi)
 ```
