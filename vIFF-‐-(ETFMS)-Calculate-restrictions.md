@@ -68,7 +68,7 @@ Automatic complete calculations run every minute or when triggered for an specif
 ## Additional regulate options
 For both airports and Traffic Volumes, the following configurations are available:
 
-**Progressive Regulate:**
+### Progressive Regulate
 By enabling this functionallity, ETFMS system will start regulating at 80% of the maximum capacity at the destination airport or the Traffic Volume (Entries). This will create a progressive delay for the affetcted flights.
 Each minute delayed adds 3% capacity: 
    - Minute 1: Release 3% → 83% capacity allowed
@@ -76,10 +76,29 @@ Each minute delayed adds 3% capacity:
    - Minute 3: Release 3% → 89% capacity allowed
    - And so on... until 100%
 
-**Regulate Threshold:**
+### Regulate Threshold
 Percentage to define when the airport should start to regulate. It will be regulating with a delay 0 CTOT until the maximum capacity is exceed (Or in case "Progressive Regulate" is enabled, at 80% will start to delay) - Default is 100% (not regulating until 100%).
 
 More information on how to activate this options: https://github.com/rpuig2001/CDM/wiki/Dashboard-Documentation#data-maintenance
+
+### Overflow balancing
+vIFF can reduce future capacity when actual or committed traffic exceeds a configured airport or traffic-volume limit. The aim is to give controllers time to recover from an overload, including one caused by low slot compliance.
+
+How it works:
+- vIFF measures overflow in fixed 20-minute UTC periods.
+- It carries a configurable percentage of the excess forward as recovery debt, reducing capacity in following periods.
+- The reduction is capped, and unused capacity repays the debt.
+
+For example, with an arrival rate of 30 per hour, the accounting capacity is 10 arrivals per 20 minutes. If 14 arrive and recovery is set to 50%, the debt is 2 arrivals. The next period’s quota becomes 8, subject to the configured reduction cap.
+For TV occupancy, vIFF uses the peak simultaneous excess in each period instead of counting entries. If occupancy peaks at 6 against a limit of 4, 50% recovery creates debt of 1, reducing the next period’s limit to 3.
+
+Existing checks remain:
+- Normal entry calculations still use overlapping 20-minute windows around each entry time.
+- Normal occupancy limits remain in force throughout a crossing. Fixed periods are used separately for balancing.
+
+It is an optional feature:
+- For traffic volumes, it can be enabled separately for entries and occupancy, the recovery and maximum-reduction percentages are shared.
+- Airports have their own arrival-balancing setting.
 
 ## DPIs
 There are the following DPIs:
